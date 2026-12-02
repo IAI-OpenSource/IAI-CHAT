@@ -3,7 +3,8 @@ import 'package:core_protocol/core_protocol.dart';
 /// Abstraction over how packets move between devices.
 ///
 /// UI + crypto depend only on this interface.
-/// Implementations: [LanTransport] first, then BLE / Nearby.
+/// Product implementations: Bluetooth (direct + multi-hop), then Internet relay.
+/// [LanTransport] is an in-memory test double, not a product mode.
 abstract class MeshTransport {
   /// Local peer identity announced on the mesh.
   PeerId get localId;

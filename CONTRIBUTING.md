@@ -8,15 +8,20 @@
 |--------|---------|----------------|
 | Protocole | `packages/core_protocol` | Format de paquet, sérialisation, TTL, versioning |
 | Crypto | `packages/crypto_engine` | Clés, chiffrement, signatures, empreintes |
-| Transport | `packages/mesh_transport` | Interface `MeshTransport`, LAN mock, BLE/Nearby |
+| Transport | `packages/mesh_transport` | Interface `MeshTransport`, Bluetooth direct et multi-sauts, routage vers Internet |
 
 Personne d’autre ne merge dans ces dossiers sans review d’un owner du noyau.
 
-### Périphérie (le reste)
+### Interface et API (lead : Boris)
 
-- **UI** (`apps/iai_chat`) — écrans, canaux, indicateurs d’état
+- **App mobile** (`apps/iai_chat`) — écrans, chat général et privé, fichiers, lieux
+- **API / serveur** (`services/api`) — relais chiffré, annuaire, push, lieux
+- **Backoffice** (`apps/backoffice`) — modération, gestion des lieux
+
+### Terrain
+
 - **QA / terrain** — scénarios multi-téléphones, checklist démo
-- **Docs / démo** — README, architecture, script de présentation janvier
+- **Docs / démo** — README, architecture, script de présentation
 
 ## Workflow Git
 
@@ -40,3 +45,4 @@ L’UI et la QA s’appuient **uniquement** sur ces contrats.
 - Bibliothèques auditées uniquement
 - Pas de « crypto maison »
 - Toute PR crypto = review à **deux** personnes du noyau
+- La clé privée d’administration n’est **jamais** dans le dépôt

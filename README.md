@@ -1,31 +1,37 @@
 # IAI-CHAT
 
-Messagerie locale chiffrée du club de programmation **IAI Open Source**.
+Messagerie chiffrée du club de programmation **IAI Open Source**.
 
-Inspiration : [Bitchat](https://github.com/permissionlesstech) — sans Internet obligatoire, avec chiffrement de bout en bout, adaptée au campus.
+Inspiration : [Bitchat](https://github.com/permissionlesstech) — le **Bluetooth** d’abord, les données mobiles en repli.
 
-## Objectif MVP (avant janvier)
+## Ce que fait IAI-CHAT
 
-- Chat privé **chiffré** entre téléphones proches
-- Mode **LAN / mock** pour développer sans Bluetooth
-- Transport réel (Nearby / BLE) branchable derrière la même interface
-- Vérification d’identité simple (empreinte / QR) — si le temps le permet
+- **Chat général** ouvert à tous
+- **Messages privés** chiffrés de bout en bout
+- **Fichiers et images**
+- **Lieux IAI** (carte de l’établissement, gérée par les admins)
+- **Chemin d’un message privé :** Bluetooth direct → relais par les téléphones voisins → Internet si rien d’autre n’aboutit
+- **Backoffice** web : modération et gestion des lieux
+
+Cahier des charges complet : [docs/CAHIER_DES_CHARGES.md](docs/CAHIER_DES_CHARGES.md).
 
 ## Structure du monorepo
 
 ```
 IAI-CHAT/
 ├── apps/
-│   └── iai_chat/          # App Flutter (UI) — équipe large
+│   └── iai_chat/          # App mobile Flutter
 ├── packages/
-│   ├── core_protocol/     # Paquets, IDs, TTL — NOYAU (1–2 pers.)
-│   ├── crypto_engine/     # E2EE, signatures — NOYAU (1–2 pers.)
-│   └── mesh_transport/    # Transport abstrait + LAN/BLE — NOYAU (1–2 pers.)
-└── docs/                  # Architecture, démo, process
+│   ├── core_protocol/     # Paquets, IDs, TTL — NOYAU
+│   ├── crypto_engine/     # E2EE, signatures — NOYAU
+│   └── mesh_transport/    # Bluetooth, routage — NOYAU
+└── docs/                  # Cahier des charges, architecture, process
 ```
 
+À venir (équipe Boris) : `services/api` (serveur) et `apps/backoffice` (interface admin web).
+
 **Règle d’or :** 4 à 6 personnes max touchent le noyau (`packages/*`).  
-Les autres travaillent sur l’UI, les tests terrain, la doc et la démo.
+Les autres travaillent sur l’app, l’API, le backoffice, les tests terrain et la démo.
 
 ## Stack
 
@@ -34,7 +40,8 @@ Les autres travaillent sur l’UI, les tests terrain, la doc et la démo.
 | App | Flutter (Android + iOS) |
 | Packages partagés | Dart |
 | Crypto | libs auditées (ex. `cryptography` / libsodium) — **jamais** d’algo maison |
-| Transport MVP | `LanTransport` (mock / Wi‑Fi local) puis Nearby/BLE |
+| Transport | Bluetooth (direct + multi-sauts) puis Internet via le serveur, derrière `MeshTransport` |
+| Serveur / backoffice | À choisir par l’équipe API (voir le cahier des charges, §10) |
 
 ## Démarrage rapide
 
