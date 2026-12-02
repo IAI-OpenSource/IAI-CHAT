@@ -20,28 +20,29 @@ Cahier des charges complet : [docs/CAHIER_DES_CHARGES.md](docs/CAHIER_DES_CHARGE
 ```
 IAI-CHAT/
 ├── apps/
-│   └── iai_chat/          # App mobile Flutter
+│   └── iai_chat/          # App Flutter — pôle App
 ├── packages/
-│   ├── core_protocol/     # Paquets, IDs, TTL — NOYAU
-│   ├── crypto_engine/     # E2EE, signatures — NOYAU
-│   └── mesh_transport/    # Bluetooth, routage — NOYAU
-└── docs/                  # Cahier des charges, architecture, process
+│   ├── core_protocol/     # Paquets, fragments — pôle Protocole et sécurité
+│   ├── crypto_engine/     # E2EE, signatures — pôle Protocole et sécurité
+│   └── mesh_transport/    # Routeur, relais, simulateur — pôle Radio et mesh
+└── docs/                  # Cahier des charges, répartition, architecture
 ```
 
-À venir (équipe Boris) : `services/api` (serveur) et `apps/backoffice` (interface admin web).
+À venir : `packages/ble_radio` (plugin Bluetooth natif), `packages/relay_client` (client Dart du serveur), `services/api` (serveur Python), `apps/backoffice` (admin, Flutter web).
 
-**Règle d’or :** 4 à 6 personnes max touchent le noyau (`packages/*`).  
-Les autres travaillent sur l’app, l’API, le backoffice, les tests terrain et la démo.
+**Règle d’or :** chaque dossier a un pôle propriétaire. On n’y merge pas sans la review de ce pôle.
 
 ## Stack
 
 | Couche | Techno |
 |--------|--------|
-| App | Flutter (Android + iOS) |
+| App | Flutter : Android, iOS, et PWA en mode Internet seul (pas de Bluetooth dans un navigateur) |
 | Packages partagés | Dart |
 | Crypto | libs auditées (ex. `cryptography` / libsodium) — **jamais** d’algo maison |
 | Transport | Bluetooth (direct + multi-sauts) puis Internet via le serveur, derrière `MeshTransport` |
-| Serveur / backoffice | À choisir par l’équipe API (voir le cahier des charges, §10) |
+| Radio | Plugin natif : Kotlin (Android), Swift (iOS) |
+| Serveur | Python (recommandation : FastAPI, PostgreSQL, WebSocket ; à confirmer par le pôle serveur) |
+| Backoffice | Flutter web |
 
 ## Démarrage rapide
 
@@ -60,7 +61,8 @@ cd packages/core_protocol && dart pub get && dart test
 
 ## Équipes
 
-Voir [CONTRIBUTING.md](CONTRIBUTING.md).
+Cinq pôles : Protocole et sécurité, Radio et mesh, App, Serveur et admin, Qualité et terrain.
+Voir [docs/REPARTITION_EQUIPES.md](docs/REPARTITION_EQUIPES.md) et [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

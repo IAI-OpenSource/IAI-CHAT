@@ -5,20 +5,17 @@ Voir aussi le [cahier des charges](CAHIER_DES_CHARGES.md).
 ## Vue d’ensemble
 
 ```
- apps/iai_chat (mobile)        apps/backoffice (admin web)
-          │                              │
-          │                              ▼
-          │                       services/api (serveur)
-          │                              ▲
-          ▼                              │
-     MessageRouter ──────────────────────┘
-      ├─ MeshTransport  : Bluetooth direct + multi-sauts
-      └─ RelayTransport : Internet via le serveur
-          │
- ┌────────┼───────────────┐
- ▼        ▼               ▼
-core_protocol  crypto_engine  mesh_transport
-(paquets)      (E2EE, signatures)  (Bluetooth)
+ apps/iai_chat (Flutter)          apps/backoffice (Flutter web)
+          │                                 │
+          ▼                                 ▼
+     MessageRouter                   services/api (Python)
+      │                                     ▲
+      ├─ BluetoothTransport ── ble_radio (Kotlin / Swift)
+      │    Bluetooth direct + multi-sauts   │
+      └─ RelayTransport ───── relay_client ─┘
+           Internet via le serveur
+
+ core_protocol (paquets)   crypto_engine (E2EE, signatures)   mesh_transport (routeur, Dart pur)
 ```
 
 ## Chemin d’un message privé
@@ -29,9 +26,15 @@ core_protocol  crypto_engine  mesh_transport
 
 Chaque message a un identifiant unique. Si un message arrive par deux chemins, le destinataire n’en affiche qu’un.
 
-Le chat général suit le même acheminement, sans chiffrement de contenu. Les messages sont signés.
+## Chat général
 
-## Contrats (semaine 1)
+Une seule salle, publique, aux messages signés. Un message part sur le mesh et, si le téléphone a Internet, vers le serveur. Chaque app fusionne les deux flux et dédoublonne. Un téléphone connecté remonte au serveur les messages publics entendus sur le mesh.
+
+## Fichiers
+
+Un fichier complet passe en Bluetooth direct ou par Internet. Le multi-sauts ne transporte que le texte, les lieux, les accusés, les directives et les vignettes.
+
+## Contrats (gelés à la fin du lot L0)
 
 ### Packet (`core_protocol`)
 
@@ -60,11 +63,11 @@ Champs prévus :
 
 ### MeshTransport (`mesh_transport`)
 
-Interface unique de transport. Implémentations :
+Interface unique de transport, en Dart pur. Implémentations :
 
-- **Bluetooth** — découverte, envoi, réception, relais multi-sauts
-- **Relay (Internet)** — passe par le serveur quand le Bluetooth n’aboutit pas
-- `LanTransport` — double en mémoire pour les tests sans radio, pas un mode du produit
+- `BluetoothTransport` (`packages/ble_radio`) — plugin natif : découverte, envoi, réception de trames
+- `RelayTransport` (`packages/relay_client`) — passe par le serveur quand le Bluetooth n’aboutit pas
+- `LanTransport` — simulateur en mémoire pour les tests sans radio, pas un mode du produit
 
 ### MessageRouter
 
@@ -72,10 +75,10 @@ Choisit le chemin, attend les `ack`, bascule de Bluetooth direct à multi-sauts 
 
 ## Serveur et backoffice
 
-- `services/api` : relais de messages chiffrés avec expiration, annuaire des clés publiques, notifications push, données des lieux et de la modération.
-- `apps/backoffice` : modération (signalements, sanctions, journal) et gestion des lieux de l’établissement.
+- `services/api` (Python) : relais de messages chiffrés avec expiration, annuaire des clés publiques, canal public, notifications push, distribution des directives. Il ne lit que l’en-tête d’un paquet.
+- `apps/backoffice` (Flutter web) : modération (signalements, sanctions, journal) et gestion des lieux de l’établissement.
 
-Tout ce que l’admin publie est **signé** par la clé d’administration. L’app vérifie la signature, que l’info vienne d’Internet ou d’un relais Bluetooth.
+Tout ce que l’admin publie est une directive **signée** par la clé d’administration, sur le poste de l’admin. L’app vérifie la signature, que la directive vienne d’Internet ou d’un relais Bluetooth.
 
 ## Principes
 

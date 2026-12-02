@@ -2,47 +2,39 @@
 
 ## Organisation
 
-### Noyau — review obligatoire
+Cinq pôles. Chaque dossier a un pôle propriétaire : on n’y merge pas sans sa review.
+Détail par personne : [docs/REPARTITION_EQUIPES.md](docs/REPARTITION_EQUIPES.md).
 
-| Module | Dossier | Responsabilité |
-|--------|---------|----------------|
-| Protocole | `packages/core_protocol` | Format de paquet, sérialisation, TTL, versioning |
-| Crypto | `packages/crypto_engine` | Clés, chiffrement, signatures, empreintes |
-| Transport | `packages/mesh_transport` | Interface `MeshTransport`, Bluetooth direct et multi-sauts, routage vers Internet |
+| Pôle | Dossiers | Responsabilité |
+|------|----------|----------------|
+| Protocole et sécurité | `packages/core_protocol`, `packages/crypto_engine` | Format de paquet, fragments, clés, chiffrement, signatures, directives admin |
+| Radio et mesh | `packages/mesh_transport`, `packages/ble_radio` | Bluetooth natif, `MeshTransport`, routeur, relais multi-sauts |
+| App | `apps/iai_chat` | Écrans, chat général et privé, fichiers, lieux, maquettes |
+| Serveur et admin | `services/api`, `packages/relay_client`, `apps/backoffice` | Relais chiffré, annuaire, canal public, modération, backoffice |
+| Qualité et terrain | | Scénarios multi-téléphones, builds, répétitions de démo |
 
-Personne d’autre ne merge dans ces dossiers sans review d’un owner du noyau.
-
-### Interface et API (lead : Boris)
-
-- **App mobile** (`apps/iai_chat`) — écrans, chat général et privé, fichiers, lieux
-- **API / serveur** (`services/api`) — relais chiffré, annuaire, push, lieux
-- **Backoffice** (`apps/backoffice`) — modération, gestion des lieux
-
-### Terrain
-
-- **QA / terrain** — scénarios multi-téléphones, checklist démo
-- **Docs / démo** — README, architecture, script de présentation
+Un comité technique (les leads, la QA, le chef de projet) possède les contrats entre pôles.
 
 ## Workflow Git
 
-1. Fork ou branche depuis `main` : `feature/<equipe>-<sujet>`
+1. Fork ou branche depuis `main` : `feature/<pole>-<sujet>`
 2. Un PR = une intention claire
 3. CI / tests locaux avant review
-4. Le noyau ne casse pas les interfaces publiques sans annonce dans le PR
+4. PR radio ou routage : test décrit sur au moins deux téléphones
+5. Un lot est fini quand la QA a rejoué son critère sur de vrais téléphones
 
-## Interfaces figées (semaine 1)
-
-Le noyau publie et stabilise :
+## Interfaces gelées (fin du lot L0)
 
 - `Packet` / sérialisation (`core_protocol`)
 - `CryptoEngine` (`crypto_engine`)
 - `MeshTransport` (`mesh_transport`)
+- Contrat d’API du serveur
 
-L’UI et la QA s’appuient **uniquement** sur ces contrats.
+L’app s’appuie **uniquement** sur ces contrats. Toute modification passe par le comité technique.
 
 ## Règles crypto
 
 - Bibliothèques auditées uniquement
 - Pas de « crypto maison »
-- Toute PR crypto = review à **deux** personnes du noyau
+- Toute PR crypto est relue par l’autre membre du pôle Protocole et sécurité
 - La clé privée d’administration n’est **jamais** dans le dépôt

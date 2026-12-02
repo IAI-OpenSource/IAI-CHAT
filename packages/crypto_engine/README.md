@@ -2,7 +2,7 @@
 
 Contrats E2EE pour IAI-CHAT (clés, chiffrement, signatures, empreinte).
 
-**Équipe :** noyau crypto (1–2 personnes) — **review à deux obligatoire**.
+**Pôle :** Protocole et sécurité — **review obligatoire par l’autre membre du pôle**.
 
 ## Règles
 
