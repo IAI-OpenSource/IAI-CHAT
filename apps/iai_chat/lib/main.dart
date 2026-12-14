@@ -1,11 +1,27 @@
-import 'package:flutter/material.dart';
+import 'dart:io';
 
-void main() {
-  runApp(const IaiChatApp());
+import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
+
+import 'chat/chat.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final directory = await getApplicationDocumentsDirectory();
+  final store = FileChatHistoryStore(
+    File('${directory.path}/historique_chat.json'),
+  );
+  runApp(
+    IaiChatApp(
+      chat: StoredChatFacade(inner: FakeChatFacade(), store: store),
+    ),
+  );
 }
 
 class IaiChatApp extends StatelessWidget {
-  const IaiChatApp({super.key});
+  const IaiChatApp({super.key, required this.chat});
+
+  final ChatFacade chat;
 
   @override
   Widget build(BuildContext context) {
@@ -16,38 +32,51 @@ class IaiChatApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0B6E4F)),
         useMaterial3: true,
       ),
-      home: const HomePage(),
+      home: HomePage(chat: chat),
     );
   }
 }
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  const HomePage({super.key, required this.chat});
+
+  final ChatFacade chat;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('IAI-CHAT')),
-      body: const Center(
-        child: Padding(
-          padding: EdgeInsets.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+      body: StreamBuilder<ChatSnapshot>(
+        stream: chat.watch(),
+        builder: (context, snapshot) {
+          final conversations = snapshot.data?.conversations ?? const [];
+          return ListView(
+            padding: const EdgeInsets.all(24),
             children: [
-              Text(
+              const Text(
                 'IAI-CHAT',
                 style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
               ),
-              SizedBox(height: 12),
-              Text(
-                'Base monorepo prête.\n'
-                'Noyau : core_protocol · crypto_engine · mesh_transport\n'
-                'Prochaine étape : brancher LanTransport + UI chat.',
+              const SizedBox(height: 12),
+              const Text(
+                'Les écrans parlent à ChatFacade. '
+                'Cette liste vient de la version factice.',
                 textAlign: TextAlign.center,
               ),
+              const SizedBox(height: 24),
+              for (final conversation in conversations)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(conversation.title),
+                  subtitle: Text(
+                    conversation.kind == ConversationKind.general
+                        ? 'Salle publique'
+                        : 'Privé',
+                  ),
+                ),
             ],
-          ),
-        ),
+          );
+        },
       ),
     );
   }
