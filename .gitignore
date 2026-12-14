@@ -41,6 +41,12 @@ key.properties
 **/ios/ServiceDefinitions.json
 **/ios/Runner/GeneratedPluginRegistrant.*
 
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
 # Coverage / misc
 coverage/
 *.log

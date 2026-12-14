@@ -1,0 +1,16 @@
+name: relay_client
+description: Client HTTP du serveur IAI-CHAT. Il transporte des octets, il ne les lit pas.
+version: 0.1.0
+repository: https://github.com/IAI-OpenSource/IAI-CHAT
+publish_to: none
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  http: ^1.6.0
+  web_socket_channel: ^3.0.3
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.6
