@@ -9,7 +9,6 @@ router = APIRouter()
 def inscrire() -> None:
     """Enregistre une clé publique et son jeton de notification.
 
-    L'inscription prouve qu'on possède la clé.
-    Refus : preuve fausse, clé déjà enregistrée autrement.
+    Corps et refus : docs/CONTRAT_ROUTEUR_SERVEUR.md.
     """
     non_implementee()

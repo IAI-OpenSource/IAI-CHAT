@@ -11,4 +11,4 @@ python -m venv .venv
 
 `GET /sante` répond `{"statut": "ok"}`.
 
-`app/signature.py` est le seul endroit où la signature sera vérifiée. On l'écrit quand Ali a livré les octets signés et Josué `verify`.
+Le corps des quatre routes est fixé dans [docs/CONTRAT_ROUTEUR_SERVEUR.md](../../docs/CONTRAT_ROUTEUR_SERVEUR.md). `app/signature.py` est le seul endroit où la signature sera vérifiée. On l'écrit quand Ali a livré les octets signés et Josué `verify`.

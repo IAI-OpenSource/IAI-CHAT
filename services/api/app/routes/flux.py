@@ -7,7 +7,7 @@ router = APIRouter()
 async def flux(websocket: WebSocket) -> None:
     """Pousse un message au téléphone quand il est connecté.
 
-    Refus : identité inconnue.
+    Messages et refus : docs/CONTRAT_ROUTEUR_SERVEUR.md.
     """
     await websocket.accept()
     await websocket.send_json({"detail": "route non implementee"})

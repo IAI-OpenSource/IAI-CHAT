@@ -9,8 +9,7 @@ router = APIRouter()
 def deposer(peer_id: str) -> None:
     """Stocke des octets chiffrés pour un destinataire, avec une date d'expiration.
 
-    Le serveur ne lit pas ces octets.
-    Refus : destinataire inconnu, message trop gros.
+    Corps et refus : docs/CONTRAT_ROUTEUR_SERVEUR.md. Ne pas lire ces octets.
     """
     del peer_id
     non_implementee()
@@ -20,7 +19,7 @@ def deposer(peer_id: str) -> None:
 def retirer(peer_id: str) -> None:
     """Rend les messages en attente et les retire.
 
-    Refus : le demandeur n'est pas le destinataire.
+    Réponse et refus : docs/CONTRAT_ROUTEUR_SERVEUR.md.
     """
     del peer_id
     non_implementee()
