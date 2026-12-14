@@ -79,7 +79,7 @@ Ce que le dépôt ne dit pas : le travail fait sur les postes de chacun et pas e
 | A6 | Réunir au moins trois téléphones Android pour les essais | Isaac, Benito | mar. 8 déc. | Non confirmé |
 | A7 | Décider où tourne le serveur et qui paie | Isaac | ven. 11 déc. | Non confirmé |
 | A8 | Recaler le calendrier | Isaac | lun. 14 déc. | Fait : calendrier repris ci-dessus |
-| A9 | Mettre un nom sur chaque route de l'API | Isaac | lun. 14 déc. | À faire |
+| A9 | Mettre un nom sur chaque route de l'API | Isaac | lun. 14 déc. | Fait : tirage au sort, voir la répartition |
 | A10 | Dire qui tient la QA, ou confirmer qu'elle tourne entre les pôles | Isaac | mar. 15 déc. | À faire |
 | A11 | Squelette du serveur qui tourne, avec la vérification de signature | Isaac | ven. 18 déc. | À faire |
 
@@ -104,7 +104,7 @@ Les dates du 6 et du 11 décembre sont annulées. Rien de cette liste n'est dans
 | Simulateur de réseau (chaîne, perte, latence) | Freeze | jeu. 17 déc. | À faire |
 | Essai radio : deux Android s'échangent des octets | Benito | jeu. 17 déc. | À faire |
 | Page « pile Bluetooth » | Benito | ven. 18 déc. | À faire |
-| Noms sur les quatre routes, squelette du serveur | Isaac | ven. 18 déc. | À faire |
+| Noms sur les quatre routes, squelette du serveur | Isaac | ven. 18 déc. | Noms posés. Squelette sur `feature/serveur-squelette` |
 | Vérification de signature côté serveur | Isaac | ven. 18 déc. | À faire |
 | Maquettes du chat général et privé | Boris | mer. 16 déc. | À faire |
 | Architecture de l'app, interface entre les écrans et le routeur | Isaac | ven. 18 déc. | À faire |
@@ -136,7 +136,7 @@ Ce sont celles du §10 du cahier.
 
 | # | Décision | Qui | Pour quand | État |
 |---|----------|-----|-----------|------|
-| 1 | Mettre un nom sur chaque route de l'API ; dire qui tient la QA | Isaac | 14 déc. | Ouverte |
+| 1 | Dire qui tient la QA. Les routes sont attribuées | Isaac | 15 déc. | Noms tirés au sort le 14 déc. QA encore ouverte |
 | 2 | Date du premier comité technique | Isaac | 4 déc. | Ouverte |
 | 3 | Matériel : téléphones Android, Mac, iPhone | Isaac | 8 déc. | Ouverte |
 | 4 | Pile Bluetooth | Freeze, Benito | 11 déc. | Ouverte |
@@ -194,3 +194,4 @@ Une ligne par décision. On n'efface pas : une décision annulée reçoit une no
 | 14 déc. 2026 | L'équipe de l'API ne code que les routes qu'Isaac assigne, rien d'autre. Annule le découpage en cinq postes | Isaac |
 | 14 déc. 2026 | On reprend le travail le 14 décembre. Le calendrier du 2 décembre est caduc | Isaac |
 | 14 déc. 2026 | L'APK du 8 janvier vise L1 et L2. L4 seulement si les deux sont validés le 28 décembre. L3, L5 et L7 passent après | Conséquence du retard. Isaac peut remettre un lot dans l'APK |
+| 14 déc. 2026 | Routes tirées au sort : Renel inscrit, Phanuel dépose, Beni retire, Mawaki pousse, Olivier expire les messages | Isaac |

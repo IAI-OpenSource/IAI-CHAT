@@ -309,7 +309,7 @@ Six personnes : Isaac, Olivier, Mawaki, Phanuel, Beni et Renel. Le pôle démarr
 
 1. **Une route = une personne = une PR.** Tu écris sur la ligne ce qu'elle reçoit, ce qu'elle renvoie et les cas de refus. La personne ne décide rien de plus.
 2. **Les quatre routes du tableau d'abord.** Ce sont celles de l'APK du 8 janvier. Tu n'en assignes pas d'autres tant qu'elles ne sont pas mergées.
-3. **La cinquième personne** prend la route que tu découpes en deux, dépôt ou lecture de la boîte.
+3. **La cinquième personne** a l'expiration des messages en attente. Le tirage du 14 décembre la donne à Olivier.
 4. **Dans le mesh, tu restes sur le chemin Internet.** La radio est à Benito, le routage à Freeze.
 5. **Le backoffice et la modération ne sont pas dans cet APK.** On y reviendra après le 8 janvier.
 
@@ -317,16 +317,79 @@ Six personnes : Isaac, Olivier, Mawaki, Phanuel, Beni et Renel. Le pôle démarr
 
 Chacun code uniquement la route dont le nom est le sien. Il la fait marcher, y compris les refus indiqués, avec un test. Il n'ajoute pas de route, il ne change pas le format, il ne choisit pas la base de données.
 
+Les noms ont été tirés au sort le 14 décembre. Le corps exact de chaque route est dans [CONTRAT_ROUTEUR_SERVEUR.md](CONTRAT_ROUTEUR_SERVEUR.md). Tout le monde lit et écrit dans `services/api/app/memoire.py`. Personne ne choisit de base de données.
+
 | Route | Elle fait | Elle refuse | Qui |
 |-------|-----------|-------------|-----|
-| `POST /v1/identites` | Enregistre une clé publique et son jeton de notification. L'inscription prouve qu'on possède la clé | Preuve fausse, clé déjà enregistrée autrement | |
-| `POST /v1/boite/{peerId}` | Stocke des octets chiffrés pour un destinataire, avec une date d'expiration | Destinataire inconnu, message trop gros | |
-| `GET /v1/boite/{peerId}` | Rend les messages en attente et les retire | Demandeur qui n'est pas le destinataire | |
-| WebSocket `/v1/flux` | Pousse un message au téléphone quand il est connecté | Identité inconnue | |
+| `POST /v1/identites` | Enregistre une clé publique et son jeton de notification. L'inscription prouve qu'on possède la clé | Preuve fausse, clé déjà enregistrée autrement | Renel |
+| `POST /v1/boite/{peerId}` | Stocke des octets chiffrés pour un destinataire, avec une date d'expiration | Destinataire inconnu, message trop gros | Phanuel |
+| `GET /v1/boite/{peerId}` | Rend les messages en attente et les retire | Demandeur qui n'est pas le destinataire | Beni |
+| WebSocket `/v1/flux` | Pousse un message au téléphone quand il est connecté | Identité inconnue | Mawaki |
+| Expiration | Retire de la boîte les messages dont la date est passée. Phanuel et Beni appellent cette fonction | | Olivier |
 
 Isaac peut renommer un chemin avant le vendredi 18 décembre. Après le gel, un chemin ne change plus.
 
 Les routes d'après l'APK (canal public, notifications, fichiers, signalements) ne sont pas assignées.
+
+### Pour vous cinq
+
+Branche `feature/serveur-<ton-prenom>` depuis `feature/serveur-squelette`. Une PR, un seul fichier de route, plus le test. Tu remplaces le `501` de ta route. Tu ne changes pas les noms des champs du contrat. Tu ne mets aucun message en clair dans un `print` ni dans un journal.
+
+Lance les tests depuis `services/api` : `.venv/bin/pytest`.
+
+### Renel — `POST /v1/identites`
+
+Fichier : `app/routes/identites.py`.
+
+La route reçoit `cle_publique`, `preuve` et `jeton_notification`. Elle répond `201` quand l'identité est enregistrée dans `memoire.identites` (la clé publique vers le jeton).
+
+1. Si un champ manque, FastAPI répond `422`. Décris le corps avec un modèle Pydantic, ne lis pas le JSON à la main.
+2. Si `preuve` est vide, réponds `401`. N'appelle pas `verifier_signature` : elle échoue toujours tant qu'Ali et Josué n'ont pas livré. Laisse une ligne en commentaire à l'endroit où Isaac la branchera vendredi.
+3. Si la clé est déjà là avec un autre jeton, réponds `409`. Si c'est le même jeton, réponds `201` sans rien changer.
+4. Ajoute un test pour chacun de ces trois cas, et retire l'attente du `501` pour cette route.
+
+### Phanuel — `POST /v1/boite/{peerId}`
+
+Fichier : `app/routes/boite.py`, fonction `deposer`.
+
+La route reçoit `octets` (base64) et `expire_le`. Elle répond `202`. Elle ne décode pas `octets` pour en lire le contenu : elle vérifie seulement que le base64 est valide et que sa taille décodée ne dépasse pas `memoire.TAILLE_MAX_OCTETS`.
+
+1. Base64 invalide : `400`. Trop gros : `413`.
+2. `peerId` doit être 16 caractères hexadécimaux, sinon `404`. Le lien avec la clé publique arrivera avec Josué. Tu ne le devines pas.
+3. Appelle `memoire.retirer_expires(peer_id, maintenant)` avant d'ajouter le message. C'est la fonction d'Olivier. Tu ne l'écris pas.
+4. Ajoute le message dans `memoire.boites`, puis appelle `memoire.pousser(peer_id, octets)`. C'est la fonction de Mawaki.
+5. Teste le `202`, le `413` et le `404`.
+
+### Beni — `GET /v1/boite/{peerId}`
+
+Fichier : `app/routes/boite.py`, fonction `retirer`.
+
+La route répond `200` avec `{"messages": [{"octets", "expire_le"}, ...]}`, puis elle vide la liste de ce `peerId`. Un second appel rend une liste vide.
+
+1. Appelle `memoire.retirer_expires` avant de lire. Les messages déjà expirés ne sortent pas dans la réponse.
+2. Le `403` (le demandeur n'est pas le destinataire) attend la signature, vendredi. Aujourd'hui tu ne l'inventes pas : laisse un commentaire à l'endroit du refus. Le client actuel n'envoie pas d'en-tête.
+3. Teste qu'un message déposé est rendu une fois, puis plus du tout.
+
+### Mawaki — WebSocket `/v1/flux`
+
+Fichier : `app/routes/flux.py`, et le corps de `memoire.pousser`.
+
+Le client envoie d'abord `{"peer_id": "<hex>"}`. Ensuite le serveur lui pousse `{"octets": "<base64>"}` à chaque dépôt de Phanuel.
+
+1. Si `peer_id` manque ou n'est pas 16 caractères hexadécimaux, ferme la socket. C'est le refus « identité inconnue ».
+2. Range la socket dans `memoire.connexions[peer_id]`. Retire-la quand le client part.
+3. `pousser` envoie le JSON à chaque socket de ce `peer_id`. Une socket déjà fermée est retirée, elle ne fait pas échouer le dépôt.
+4. Remplace le test qui attend `route non implementee`.
+
+### Olivier — expiration
+
+Fichier : le corps de `memoire.retirer_expires`. Pas une route.
+
+Phanuel et Beni t'appellent avant d'écrire ou de lire. Tu enlèves de `memoire.boites[peer_id]` tout message dont `expire_le` est passé par rapport à `maintenant`. Tu ne touches pas au reste.
+
+1. Une liste absente ne lève pas d'erreur.
+2. Compare les dates en UTC.
+3. Teste avec un message expiré et un message encore valable : seul le second reste.
 
 ## Règles du serveur
 
