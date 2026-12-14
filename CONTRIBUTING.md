@@ -2,7 +2,7 @@
 
 ## Organisation
 
-Cinq pôles. Chaque dossier a un pôle propriétaire : on n’y merge pas sans sa review.
+Quatre pôles. Chaque dossier a un pôle propriétaire : on n’y merge pas sans sa review.
 Détail par personne : [docs/REPARTITION_EQUIPES.md](docs/REPARTITION_EQUIPES.md).
 
 | Pôle | Dossiers | Responsabilité |
@@ -11,9 +11,8 @@ Détail par personne : [docs/REPARTITION_EQUIPES.md](docs/REPARTITION_EQUIPES.md
 | Radio et mesh | `packages/mesh_transport`, `packages/ble_radio` | Bluetooth natif, `MeshTransport`, routeur, relais multi-sauts |
 | App | `apps/iai_chat` | Écrans, chat général et privé, fichiers, lieux, maquettes |
 | Serveur et admin | `services/api`, `packages/relay_client`, `apps/backoffice` | Relais chiffré, annuaire, canal public, modération, backoffice |
-| Qualité et terrain | | Scénarios multi-téléphones, builds, répétitions de démo |
 
-Un comité technique (les leads, la QA, le chef de projet) possède les contrats entre pôles.
+Un comité technique (les leads et le chef de projet) possède les contrats entre pôles.
 
 ## Workflow Git
 
@@ -21,7 +20,7 @@ Un comité technique (les leads, la QA, le chef de projet) possède les contrats
 2. Un PR = une intention claire
 3. CI / tests locaux avant review
 4. PR radio ou routage : test décrit sur au moins deux téléphones
-5. Un lot est fini quand la QA a rejoué son critère sur de vrais téléphones
+5. Un lot est fini quand son critère a été rejoué sur de vrais téléphones par quelqu’un qui ne l’a pas écrit
 
 ## Interfaces gelées (fin du lot L0)
 

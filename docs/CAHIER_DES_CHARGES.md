@@ -155,7 +155,7 @@ La PWA est le dernier lot. La démo ne dépend pas d’elle.
 | N3 | Le format de paquet est versionné. Android, iOS et le serveur Python lisent le même format, vérifié par des vecteurs de test communs. |
 | N4 | L’app utilise `MessageRouter` et `CryptoEngine`, jamais la radio ni le réseau en direct. |
 | N5 | `packages/*` reste compilable et testé à chaque merge. Les tests sans radio utilisent un simulateur en mémoire. |
-| N6 | « Solide » veut dire : rejoué par la QA sur de vrais téléphones, y compris trois ou plus en chaîne, avant d’être déclaré fini. |
+| N6 | « Solide » veut dire : rejoué sur de vrais téléphones par quelqu’un qui ne l’a pas écrit, y compris trois ou plus en chaîne, avant d’être déclaré fini. |
 | N7 | La batterie compte : le scan et la retransmission ont un budget mesuré, pas un réglage au hasard. |
 | N8 | Le serveur garde les messages chiffrés le temps de la livraison, avec expiration. Il ne journalise jamais de clair. |
 
@@ -195,22 +195,23 @@ Choix techniques :
 
 ## 7. Organisation
 
-Quinze personnes, en cinq pôles. Celles qui n’ont pas encore de nom s’appellent Adjoint 1, Adjoint 2 et Personne 1 à 7. Un pôle = un métier, un lead, des dossiers. Le détail par personne est dans [REPARTITION_EQUIPES.md](REPARTITION_EQUIPES.md).
+Onze personnes, en quatre pôles. Un pôle = un métier, un lead, des dossiers. Le détail par personne est dans [REPARTITION_EQUIPES.md](REPARTITION_EQUIPES.md).
 
 | Pôle | Qui | Possède |
 |------|-----|---------|
 | Protocole et sécurité | Ali (lead), Josué | `core_protocol`, `crypto_engine` |
 | Radio et mesh | Freeze (lead), Benito, Isaac ; une personne iOS si le matériel existe | `mesh_transport`, `ble_radio` |
-| App | Boris (lead et designer), Adjoint 1, Adjoint 2, Personnes 1, 3, 5 et 7 | `apps/iai_chat`, maquettes, système de design |
-| Serveur et admin | Isaac, Personne 4 | `services/api`, `relay_client`, `apps/backoffice` |
-| Qualité et terrain | Personnes 2 et 6, rattachées au chef de projet | Parc de téléphones, scénarios, builds, répétitions |
+| App | Boris (lead et designer), Isaac | `apps/iai_chat`, maquettes, système de design |
+| Serveur et admin | Isaac (lead), Olivier, Mawaki, Phanuel, Beni, Renel | `services/api`, `relay_client`, `apps/backoffice` |
+
+La QA n’a pas de titulaire. En attendant, chaque lot est rejoué par un membre d’un autre pôle que celui qui l’a écrit, désigné par le chef de projet.
 
 **Pilotage.**
 
-- Le **chef de projet** est Isaac, assisté d’un agent IA pour le suivi. Il fixe l’ordre des lots, tient le calendrier, arbitre entre les leads, pourvoit les postes et obtient le matériel (téléphones, Mac, hébergement). Il ne tranche pas les choix techniques à l’intérieur d’un pôle.
-- Un **comité technique** réunit chaque semaine les leads, la QA et le chef de projet. Il possède les contrats et le journal des décisions.
+- Le **chef de projet** est Isaac. Il fixe l’ordre des lots, tient le calendrier, arbitre entre les leads, pourvoit les postes et obtient le matériel (téléphones, Mac, hébergement). Il ne tranche pas les choix techniques à l’intérieur d’un pôle.
+- Un **comité technique** réunit chaque semaine les leads et le chef de projet. Il possède les contrats et le journal des décisions.
 
-Chaque lead décide dans son pôle. Personne ne dirige deux pôles. Isaac est le seul à travailler dans deux : il tient le serveur et, dans le mesh, le chemin Internet (`relay_client`, passerelle du chat général).
+Chaque lead décide dans son pôle. Personne ne dirige deux pôles. Isaac est le seul à travailler dans plusieurs : il dirige le serveur, tient dans le mesh le chemin Internet (`relay_client`, passerelle du chat général) et, dans l’app, l’architecture et le branchement sur le routeur.
 
 ## 8. Règles de travail
 
@@ -220,7 +221,7 @@ Chaque lead décide dans son pôle. Personne ne dirige deux pôles. Isaac est le
 4. PR radio ou routage : test décrit sur au moins deux téléphones, trois pour le multi-sauts.
 5. PR serveur : pas de journal ni de stockage du clair des messages privés.
 6. L’app ne parle pas à la radio, au réseau ni au chiffrement hors des contrats du §6.
-7. Un lot est fini quand la QA a rejoué son critère sur de vrais téléphones.
+7. Un lot est fini quand son critère a été rejoué sur de vrais téléphones par quelqu’un qui ne l’a pas écrit.
 
 ## 9. Lots et jalons
 
@@ -233,17 +234,17 @@ Le serveur n’attend pas la radio. Dès L2, l’app se teste aussi sur émulate
 | L0 | Tous | Contrats gelés, format binaire et vecteurs de test, crypto réelle, essai radio, simulateur, maquettes, squelette du serveur déployé, CI | Tests verts ; deux Android s’échangent des octets en Bluetooth |
 | L1 | Mesh | Chat général et privé en Bluetooth direct, identité, `ack` | Deux téléphones, Wi-Fi et données coupés |
 | L2 | Internet | Annuaire, relais chiffré, temps réel, `RelayTransport` | Message privé chiffré livré par Internet, Bluetooth coupé |
-| L3 | Mesh | Multi-sauts : relais, `ttl`, anti-doublons, limite de débit | Trois téléphones en chaîne, A et C hors de portée directe |
 | L4 | Jonction | Bascule Bluetooth direct → multi-sauts → Internet ; chat général unifié ; passerelle ; notifications | Une seule copie affichée, quel que soit le chemin |
+| | | **Jalon 1 — chat général et privé, en Bluetooth direct et par Internet, sur Android. Premier APK partagé entre membres : 8 janvier 2027 au plus tard.** | |
+| L3 | Mesh | Multi-sauts : relais, `ttl`, anti-doublons, limite de débit | Trois téléphones en chaîne, A et C hors de portée directe |
 | L5 | App | Lieux IAI : plan embarqué, message « lieu », jeu de lieux signé | Un lieu envoyé et affiché hors ligne |
 | L7 | Modération | Signalement, bannissement signé, journal, backoffice, éditeur de lieux | Ban publié puis propagé par le mesh ; un lieu déplacé apparaît dans les apps |
-| | | **Jalon 1 — le texte passe partout et le chat est modérable. Premier APK partagé entre membres : 8 janvier 2027 au plus tard.** | |
 | L6 | Médias | Images et fichiers : Bluetooth direct et Internet, vignettes en multi-sauts | Image livrée en direct ; gros fichier par Internet ; reprise après coupure |
 | L8 | iOS | Radio iOS, même format, mêmes contrats | Android et iOS échangent un message, Wi-Fi coupé |
 | | | **Jalon 2 — produit complet sur mobile.** | |
 | L9 | Web | PWA du même code Flutter, Internet seul | Un utilisateur web et un téléphone s’échangent un message privé chiffré |
 
-Ordre : L1 et L2 en parallèle. L3 après L1. L4 après L2 et L3. L5 peut commencer dès la fin de L0. L7 après L2 et les directives signées de L5, en parallèle de L3 et L4. L6 et L8 en parallèle après le jalon 1.
+Ordre : L1 et L2 en parallèle, dès la fin de L0. L4 seulement si L1 et L2 sont validés. L3, L5 et L7 après le 8 janvier : le retard de décembre ne laisse pas le temps de les tenir dans cet APK. L6 et L8 après le jalon 1.
 
 Le calendrier daté, le contenu minimal de l’APK du 8 janvier et l’ordre de coupe en cas de retard sont dans [SUIVI.md](SUIVI.md). Il suppose que chacun est disponible à plein temps.
 
@@ -253,7 +254,7 @@ Le calendrier daté, le contenu minimal de l’APK du 8 janvier et l’ordre de 
 
 | # | Décision | Qui | Pour quand |
 |---|----------|-----|-----------|
-| 1 | Mettre un nom sur Adjoint 1, Adjoint 2 et les Personnes 1 à 7 | Chef de projet, Boris | Maintenant |
+| 1 | Mettre un nom sur chaque route de l’API ; dire qui tient la QA | Chef de projet | Maintenant |
 | 2 | Fixer la date du premier comité technique | Chef de projet | Maintenant |
 | 3 | Matériel : téléphones Android de marques différentes, un Mac et un iPhone | Chef de projet | Avant L0 |
 | 4 | Pile Bluetooth : une page du pôle Radio et mesh (structure du service, qui annonce, qui scanne, contraintes iOS) | Lead Radio et mesh | Fin de L0 |
@@ -278,7 +279,9 @@ Le calendrier daté, le contenu minimal de l’APK du 8 janvier et l’ordre de 
 | Le serveur voit trop de choses | Messages privés chiffrés, métadonnées minimales, expiration |
 | Clé admin perdue ou volée | Signature sur le poste de l’admin, procédure de renouvellement écrite avant L5 |
 | Un lead devient un goulot | Un lead par pôle, décisions de contrat au comité technique |
-| Isaac porte le serveur, la modération, une part du mesh et le rôle de chef de projet | L2 réduit à l’annuaire et au relais privé ; la Personne 4 reprend le canal public, les notifications et les signalements ; la Personne 5 écrit les écrans du backoffice ; si la modération retarde la passerelle, c’est la modération qui sort de l’APK ; l’agent prépare le suivi |
+| Isaac dirige le serveur, code dans le mesh et dans l’app, et tient le rôle de chef de projet | L’équipe de l’API ne code que les routes qu’il assigne ; il fournit le squelette et la vérification de signature ; la modération et le backoffice sont après le 8 janvier |
+| L’app repose sur deux personnes, dont une à temps partagé | Chat général et privé avant tout le reste ; interface entre les écrans et le routeur écrite en L0 ; les écrans du backoffice vont à l’équipe de l’API |
+| Personne ne tient la QA | Chaque lot est rejoué par un membre d’un autre pôle ; décision 1 |
 | Le calendrier suppose que chacun est disponible à plein temps | Points de contrôle datés ; ordre de coupe décidé d’avance ; contenu minimal de l’APK fixé |
 | Batterie qui se vide | Budget de scan mesuré et réglé dès L3 |
 | Pas de serveur faute d’hébergement | Décision 5, prise en L0 |

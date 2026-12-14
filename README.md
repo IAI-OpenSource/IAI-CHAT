@@ -61,7 +61,7 @@ cd packages/core_protocol && dart pub get && dart test
 
 ## Équipes
 
-Cinq pôles : Protocole et sécurité, Radio et mesh, App, Serveur et admin, Qualité et terrain.
+Quatre pôles : Protocole et sécurité, Radio et mesh, App, Serveur et admin.
 Voir [docs/REPARTITION_EQUIPES.md](docs/REPARTITION_EQUIPES.md) et [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence

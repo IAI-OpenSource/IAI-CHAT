@@ -1,8 +1,8 @@
 # Suivi — IAI-CHAT
 
-Dernière mise à jour : 2 décembre 2026.
+Dernière mise à jour : 14 décembre 2026.
 
-Ce fichier dit où en est le projet. Il est tenu par le chef de projet (Isaac, assisté d'un agent IA) et mis à jour à chaque session de suivi et après chaque comité technique.
+Ce fichier dit où en est le projet. Il est tenu par le chef de projet (Isaac) et mis à jour à chaque session de suivi et après chaque comité technique.
 
 L'agent ne connaît du projet que ce qui est écrit dans le dépôt. **Ce qui se décide à l'oral doit être noté ici**, dans le journal des décisions.
 
@@ -10,32 +10,31 @@ Références : [cahier des charges](CAHIER_DES_CHARGES.md), [répartition](REPAR
 
 ## Échéance
 
-**Premier APK partagé entre membres : vendredi 8 janvier 2027 au plus tard.** Il reste 37 jours.
+**Premier APK partagé entre membres : vendredi 8 janvier 2027 au plus tard.** Au 14 décembre, il reste 25 jours.
 
 | Contenu de l'APK | Lots |
 |------------------|------|
-| **Minimum** : chat général et messages privés chiffrés, en Bluetooth direct et par Internet, sur Android | L0, L1, L2 |
-| **Cible** : en plus, le relais multi-sauts, la bascule automatique entre les chemins, les lieux IAI, la modération (signalement, bannissement, backoffice) | L3, L4, L5, L7 |
+| **Ce qu'on vise** : chat général et messages privés chiffrés, en Bluetooth direct et par Internet, sur Android | L0, L1, L2 |
+| **Si L1 et L2 sont validés le 28 décembre** : la bascule automatique entre les deux chemins | L4 |
 
-Les images, les fichiers, iOS et la PWA viennent après le 8 janvier.
+Le multi-sauts, les lieux, la modération, le backoffice, les images, les fichiers, iOS et la PWA viennent après le 8 janvier. Le calendrier du 2 décembre est caduc : L0 devait finir le 11 décembre et rien n'est dans le dépôt.
 
 Hypothèse de planification, décidée par Isaac : chacun est disponible à plein temps, sans interruption.
 
 ## Calendrier
 
+Repris le 14 décembre. On démarre L0 aujourd'hui.
+
 | Du | Au | Lot | Qui | Validé par |
 |----|----|-----|-----|-----------|
-| mer. 2 déc. | ven. 11 déc. | L0 Fondations | Tous | Comité technique : gel des interfaces |
-| sam. 12 déc. | mar. 22 déc. | L1 Bluetooth direct | Radio et mesh, App | QA |
-| sam. 12 déc. | mar. 22 déc. | L2 Relais Internet | Isaac, App | QA |
-| sam. 12 déc. | mar. 29 déc. | L5 Lieux IAI | App, Ali, Josué | QA |
-| mer. 23 déc. | dim. 3 janv. | L3 Multi-sauts | Radio et mesh | QA |
-| mer. 23 déc. | dim. 3 janv. | L4 Jonction des chemins | Freeze, Isaac, App | QA |
-| mer. 23 déc. | dim. 3 janv. | L7 Modération et backoffice | Isaac, Personnes 4 et 5, Josué, App | QA |
-| lun. 4 janv. | jeu. 7 janv. | Gel des fonctions, essais sur téléphones, correctifs | Tous | QA |
+| lun. 14 déc. | ven. 18 déc. | L0 Fondations | Tous | Gel des interfaces, vendredi |
+| sam. 19 déc. | dim. 28 déc. | L1 Bluetooth direct | Radio et mesh, App | QA |
+| sam. 19 déc. | dim. 28 déc. | L2 Relais Internet | Routes assignées, App | QA |
+| lun. 29 déc. | dim. 3 janv. | L4 Jonction, seulement si L1 et L2 sont validés | Freeze, Isaac, Boris | QA |
+| lun. 4 janv. | jeu. 7 janv. | Essais sur téléphones, correctifs | Tous | QA |
 | ven. 8 janv. | | **APK partagé** | Isaac | |
 
-L7 dépend de L2 et de deux livrables de L5, dus le 22 décembre : le format des directives (Ali), leur vérification et `tools/admin_sign` (Josué).
+« QA » : la QA n'a pas de titulaire. Le lot est rejoué sur de vrais téléphones par un membre d'un autre pôle, désigné par Isaac.
 
 ### Points de contrôle
 
@@ -43,67 +42,74 @@ L7 dépend de L2 et de deux livrables de L5, dus le 22 décembre : le format des
 
 | Date | On vérifie | Si ce n'est pas fait |
 |------|------------|----------------------|
-| ven. 11 déc. | Deux Android s'échangent des octets en Bluetooth | Freeze rejoint Benito sur la radio. Le multi-sauts (L3) sort de l'APK |
-| ven. 11 déc. | Format de paquet et `sign` / `verify` livrés | L1 et L2 ne démarrent pas. Tout le pôle Protocole et sécurité s'y met |
-| mar. 22 déc. | L1 validé sur deux téléphones, Wi-Fi coupé | Le multi-sauts (L3) sort de l'APK. Le pôle mesh finit L1 |
-| mar. 22 déc. | L2 validé : message privé livré par Internet | La Personne 4 et l'Adjoint 1 renforcent Isaac. La modération (L7) et la bascule automatique (L4) sortent de l'APK |
-| mar. 29 déc. | L5 validé : un lieu envoyé et affiché hors ligne | Les lieux sortent de l'APK |
-| mar. 29 déc. | Un bannissement signé avec `tools/admin_sign` est refusé par le serveur et par l'app | La modération sort de l'APK. Isaac revient sur la passerelle |
-| dim. 3 janv. | L3, L4 et L7 validés | Ce qui n'est pas validé est désactivé dans l'APK. Sans backoffice validé, on bannit avec `tools/admin_sign` |
-| jeu. 7 janv. | La QA a rejoué le scénario complet sur de vrais téléphones | On ne partage que ce qu'elle a validé |
+| ven. 18 déc. | Deux Android s'échangent des octets en Bluetooth | Freeze rejoint Benito sur la radio |
+| ven. 18 déc. | Format de paquet et `sign` / `verify` livrés | Ali et Josué y restent. La radio, les maquettes et les routes continuent |
+| dim. 28 déc. | L1 validé sur deux téléphones, Wi-Fi coupé | L4 sort de l'APK. Le pôle mesh finit L1 |
+| dim. 28 déc. | L2 validé : message privé livré par Internet | L4 sort de l'APK. Toute l'équipe de l'API reste sur ses routes |
+| jeu. 7 janv. | Le scénario a été rejoué sur de vrais téléphones | On ne partage que ce qui a été validé |
 
-Ordre de coupe en cas de retard : d'abord la modération, puis les lieux, puis la bascule automatique, puis le multi-sauts. La modération part en premier parce que cet APK circule entre membres connus, et que la couper rend Isaac à la passerelle. Le minimum (L1 et L2) ne se coupe pas.
+L'APK du 8 janvier contient L1, L2, et L4 si les deux premiers sont validés le 28 décembre. L1 et L2 ne se coupent pas : si un seul des deux est prêt, l'APK part avec celui-là.
 
 ## Où on en est
 
-**Lot en cours : L0 (fondations). Il n'a pas commencé côté code.**
+**Lot en cours : L0 (fondations), repris le 14 décembre, fin prévue le 18.** Le dépôt n'a encore aucun livrable de ce lot.
 
-État vérifié du dépôt le 2 décembre :
+État vérifié du dépôt le 13 décembre :
 
-- Les trois packages (`core_protocol`, `crypto_engine`, `mesh_transport`) compilent. Chacun a un seul test, et les trois passent.
+- Aucun commit depuis celui des docs, le 2 décembre. Une seule branche, `main`, à jour avec GitHub.
+- Les trois packages (`core_protocol`, `crypto_engine`, `mesh_transport`) n'ont pas changé. Chacun a un seul test, et les trois passent.
 - `CryptoEngine` est un placeholder : aucun chiffrement réel.
 - `Packet` est en JSON, sans identifiant de message.
 - L'app affiche un écran d'accueil, sans chat.
-- Il n'y a pas encore de serveur, de plugin Bluetooth, de CI, ni de maquettes dans le dépôt.
-- Le cahier des charges et la répartition sont écrits, pas encore tous commités ni poussés.
+- Il n'y a pas de serveur, de plugin Bluetooth, de CI, ni de maquettes dans le dépôt.
+
+Ce que le dépôt ne dit pas : le travail fait sur les postes de chacun et pas encore poussé, l'essai radio de Benito, les maquettes de Boris si elles sont ailleurs. Les deux points de contrôle du 11 décembre ne sont donc ni validés ni échoués ici : c'est à Isaac de dire ce qui est fait, puis d'appliquer leurs règles ou de recaler les dates.
 
 ## Actions en cours
 
+« Non confirmé » : la date est passée et rien dans le dépôt ne dit si c'est fait.
+
 | # | Action | Qui | Pour quand | État |
 |---|--------|-----|-----------|------|
-| A1 | Pousser le commit en attente, commiter les docs du 2 décembre | Isaac | jeu. 3 déc. | À faire |
-| A2 | Présenter le cahier, la répartition et ce calendrier aux leads | Isaac | ven. 4 déc. | À faire |
-| A3 | Tenir le premier comité technique | Isaac | ven. 4 déc. | À faire |
-| A4 | Mettre un nom sur Adjoint 1, Adjoint 2 et les Personnes 1 à 7 | Isaac, Boris | ven. 4 déc. | À faire |
-| A5 | Savoir qui a un Mac et un iPhone | Isaac | ven. 4 déc. | À faire |
-| A6 | Réunir au moins trois téléphones Android pour les essais | Isaac, Benito | mar. 8 déc. | À faire |
-| A7 | Décider où tourne le serveur et qui paie | Isaac | ven. 11 déc. | À faire |
+| A1 | Pousser le commit en attente, commiter les docs du 2 décembre | Isaac | jeu. 3 déc. | Fait |
+| A2 | Présenter le cahier, la répartition et le calendrier aux leads | Isaac | ven. 4 déc. | Non confirmé |
+| A3 | Tenir le premier comité technique | Isaac | ven. 4 déc. | Non confirmé |
+| A4 | Mettre un nom sur chaque membre de l'équipe | Isaac | ven. 4 déc. | Fait le 13 déc. : onze personnes nommées |
+| A5 | Savoir qui a un Mac et un iPhone | Isaac | ven. 4 déc. | Non confirmé |
+| A6 | Réunir au moins trois téléphones Android pour les essais | Isaac, Benito | mar. 8 déc. | Non confirmé |
+| A7 | Décider où tourne le serveur et qui paie | Isaac | ven. 11 déc. | Non confirmé |
+| A8 | Recaler le calendrier | Isaac | lun. 14 déc. | Fait : calendrier repris ci-dessus |
+| A9 | Mettre un nom sur chaque route de l'API | Isaac | lun. 14 déc. | À faire |
+| A10 | Dire qui tient la QA, ou confirmer qu'elle tourne entre les pôles | Isaac | mar. 15 déc. | À faire |
+| A11 | Squelette du serveur qui tourne, avec la vérification de signature | Isaac | ven. 18 déc. | À faire |
 
 ## Lot L0 — livrables
 
-Fin du lot : vendredi 11 décembre. Critère : tests verts, et deux Android s'échangent des octets en Bluetooth.
+Fin du lot : vendredi 18 décembre. Critère : tests verts, et deux Android s'échangent des octets en Bluetooth.
+
+Les dates du 6 et du 11 décembre sont annulées. Rien de cette liste n'est dans le dépôt.
 
 | Livrable | Qui | Pour le | État |
 |----------|-----|---------|------|
-| `Packet` v1 binaire, avec `messageId` | Ali | dim. 6 déc. | À faire |
-| Octets signés et chiffrés définis | Ali | dim. 6 déc. | À faire |
-| Vecteurs de test dans un fichier JSON commun | Ali | dim. 6 déc. | À faire |
-| Fragmentation et réassemblage | Ali | ven. 11 déc. | À faire |
-| `docs/PROTOCOLE.md` | Ali | ven. 11 déc. | À faire |
-| CI des packages (`dart analyze`, `dart test`, compilation web) | Ali | ven. 11 déc. | À faire |
-| Contrat `CryptoEngine` à deux clés | Josué | dim. 6 déc. | À faire |
-| `sign` et `verify` | Josué | mar. 8 déc. | À faire |
-| `encrypt` et `decrypt` | Josué | ven. 11 déc. | À faire |
-| Modèle de menaces, une page | Josué | ven. 11 déc. | À faire |
-| Simulateur de réseau (chaîne, perte, latence) | Freeze | mar. 8 déc. | À faire |
-| Essai radio : deux Android s'échangent des octets | Benito | mar. 8 déc. | À faire |
-| Page « pile Bluetooth » | Benito | ven. 11 déc. | À faire |
-| Contrat entre le routeur et le serveur, une page | Isaac, Freeze | dim. 6 déc. | À faire |
-| Pile du serveur confirmée, contrat d'API écrit | Isaac | dim. 6 déc. | À faire |
-| Squelette du serveur déployé | Isaac | ven. 11 déc. | À faire |
-| Maquettes du chat général et privé | Boris | dim. 6 déc. | À faire |
-| Architecture de l'app, écrans sur données factices | Adjoint 1, Adjoint 2 | ven. 11 déc. | À faire |
-| Gel des interfaces | Comité technique | ven. 11 déc. | À faire |
+| `Packet` v1 binaire, avec `messageId` | Ali | mer. 16 déc. | À faire |
+| Octets signés et chiffrés définis | Ali | mer. 16 déc. | À faire |
+| Vecteurs de test dans un fichier JSON commun | Ali | mer. 16 déc. | À faire |
+| Fragmentation et réassemblage | Ali | ven. 18 déc. | À faire |
+| `docs/PROTOCOLE.md` | Ali | ven. 18 déc. | À faire |
+| CI des packages (`dart analyze`, `dart test`, compilation web) | Ali | ven. 18 déc. | À faire |
+| Contrat `CryptoEngine` à deux clés | Josué | mer. 16 déc. | À faire |
+| `sign` et `verify` | Josué | jeu. 17 déc. | À faire |
+| `encrypt` et `decrypt` | Josué | ven. 18 déc. | À faire |
+| Modèle de menaces, une page | Josué | ven. 18 déc. | À faire |
+| Simulateur de réseau (chaîne, perte, latence) | Freeze | jeu. 17 déc. | À faire |
+| Essai radio : deux Android s'échangent des octets | Benito | jeu. 17 déc. | À faire |
+| Page « pile Bluetooth » | Benito | ven. 18 déc. | À faire |
+| Noms sur les quatre routes, squelette du serveur | Isaac | ven. 18 déc. | À faire |
+| Vérification de signature côté serveur | Isaac | ven. 18 déc. | À faire |
+| Maquettes du chat général et privé | Boris | mer. 16 déc. | À faire |
+| Architecture de l'app, interface entre les écrans et le routeur | Isaac | ven. 18 déc. | À faire |
+| Écrans du chat sur données factices | Boris | ven. 18 déc. | À faire |
+| Gel des interfaces | Comité technique | ven. 18 déc. | À faire |
 
 Ordre : Ali sort le format, puis Josué sort `sign` et `verify`. Benito, Isaac et Boris n'attendent personne.
 
@@ -111,14 +117,14 @@ Ordre : Ali sort le format, puis Josué sort `sign` et `verify`. Benito, Isaac e
 
 | Lot | Contenu | Fin prévue | État |
 |-----|---------|-----------|------|
-| L0 | Fondations | 11 déc. | À démarrer |
-| L1 | Bluetooth direct | 22 déc. | Pas commencé |
-| L2 | Relais Internet | 22 déc. | Pas commencé |
-| L5 | Lieux IAI | 29 déc. | Pas commencé |
-| L3 | Multi-sauts | 3 janv. | Pas commencé |
-| L4 | Jonction des chemins | 3 janv. | Pas commencé |
-| L7 | Modération et backoffice | 3 janv. | Pas commencé |
+| L0 | Fondations | 18 déc. | Démarré le 14 déc. Rien dans le dépôt |
+| L1 | Bluetooth direct | 28 déc. | Pas commencé |
+| L2 | Relais Internet | 28 déc. | Pas commencé |
+| L4 | Jonction des deux chemins, si L1 et L2 sont validés | 3 janv. | Pas commencé |
 | | **Jalon 1 — APK partagé** | **8 janv.** | |
+| L3 | Multi-sauts | Après le 8 janv. | Pas commencé |
+| L5 | Lieux IAI | Après le 8 janv. | Pas commencé |
+| L7 | Modération et backoffice | Après le 8 janv. | Pas commencé |
 | L6 | Images et fichiers | À fixer | Pas commencé |
 | L8 | iOS | À fixer | Pas commencé |
 | | **Jalon 2 — produit complet sur mobile** | À fixer | |
@@ -130,7 +136,7 @@ Ce sont celles du §10 du cahier.
 
 | # | Décision | Qui | Pour quand | État |
 |---|----------|-----|-----------|------|
-| 1 | Mettre un nom sur Adjoint 1, Adjoint 2 et les Personnes 1 à 7 | Isaac, Boris | 4 déc. | Ouverte |
+| 1 | Mettre un nom sur chaque route de l'API ; dire qui tient la QA | Isaac | 14 déc. | Ouverte |
 | 2 | Date du premier comité technique | Isaac | 4 déc. | Ouverte |
 | 3 | Matériel : téléphones Android, Mac, iPhone | Isaac | 8 déc. | Ouverte |
 | 4 | Pile Bluetooth | Freeze, Benito | 11 déc. | Ouverte |
@@ -148,7 +154,9 @@ Ces choix sont écrits dans le cahier. Ils viennent de l'agent et ont été acce
 |-------|---------------|
 | Leads : Ali pour Protocole et sécurité, Freeze pour Radio et mesh | Ali, Josué, Freeze, Benito |
 | Partage entre Ali (format, fichiers, clés des contacts) et Josué (crypto, clé admin) | Ali, Josué |
-| Placement des Personnes 1 à 7 : quatre sous Boris, trois sous Isaac | Boris |
+| Partage de l'app : Boris fait le design et les écrans, Isaac l'architecture et le branchement | Boris |
+| L'équipe de l'API ne code que les routes qu'Isaac assigne. Le backoffice n'est pas dans l'APK du 8 janvier | Isaac |
+| QA sans titulaire : chaque lot rejoué par un membre d'un autre pôle | Tous |
 | Calendrier, points de contrôle et ordre de coupe | Tous |
 | Radio écrite en natif (Kotlin, puis Swift) dans un plugin séparé | Freeze, Benito |
 | Format de paquet binaire, `ttl` exclu des octets signés | Ali |
@@ -180,3 +188,9 @@ Une ligne par décision. On n'efface pas : une décision annulée reçoit une no
 | 2 déc. 2026 | Les personnes sans nom s'appellent Adjoint 1, Adjoint 2 et Personne 1 à 7, réparties sous Boris et sous Isaac | Isaac |
 | 2 déc. 2026 | On planifie sans tenir compte des disponibilités : chacun est supposé disponible à plein temps | Isaac |
 | 2 déc. 2026 | La modération (L7) entre dans l'APK du 8 janvier. Isaac la porte | Isaac |
+| 13 déc. 2026 | L'équipe compte onze personnes : Ali, Josué, Freeze, Benito, Isaac, Boris, Olivier, Mawaki, Phanuel, Beni et Renel. Annule les adjoints et les Personnes 1 à 7 du 2 décembre | Isaac |
+| 13 déc. 2026 | Olivier, Mawaki, Phanuel, Beni et Renel travaillent sur l'API, dirigés par Isaac. Annule « Serveur et admin : Isaac » seul | Isaac |
+| 13 déc. 2026 | Isaac travaille aussi sur l'app mobile, avec Boris | Isaac |
+| 14 déc. 2026 | L'équipe de l'API ne code que les routes qu'Isaac assigne, rien d'autre. Annule le découpage en cinq postes | Isaac |
+| 14 déc. 2026 | On reprend le travail le 14 décembre. Le calendrier du 2 décembre est caduc | Isaac |
+| 14 déc. 2026 | L'APK du 8 janvier vise L1 et L2. L4 seulement si les deux sont validés le 28 décembre. L3, L5 et L7 passent après | Conséquence du retard. Isaac peut remettre un lot dans l'APK |

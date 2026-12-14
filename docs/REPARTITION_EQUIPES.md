@@ -2,13 +2,13 @@
 
 Complète le [cahier des charges](CAHIER_DES_CHARGES.md) (§7 et §9). Les lots L0 à L9 sont ceux du cahier.
 
-Les personnes nommées sont affectées comme l'équipe l'a décidé. Celles qui n'ont pas encore de nom s'appellent Adjoint 1, Adjoint 2 et Personne 1 à 7. Elles sont réparties sous Boris et sous Isaac.
+L'équipe compte onze personnes, toutes nommées. Cette répartition date du 13 décembre 2026. Elle remplace celle du 2 décembre, qui prévoyait deux adjoints et sept personnes sans nom.
 
 ## Principes
 
-1. **Un pôle = un métier, un lead, des dossiers.** Personne ne dirige deux pôles. Isaac est le seul à travailler dans deux pôles.
+1. **Un pôle = un métier, un lead, des dossiers.** Isaac est le seul à travailler dans plusieurs pôles : il dirige le serveur, tient le chemin Internet dans le mesh et code l'app avec Boris.
 2. **Deux pistes en parallèle** dès le départ : le mesh Bluetooth et le chemin Internet. Le pôle serveur n'attend pas la radio.
-3. **Un lot est fini quand la QA l'a rejoué** sur de vrais téléphones.
+3. **Un lot est fini quand il a été rejoué sur de vrais téléphones** par quelqu'un qui ne l'a pas écrit.
 
 ## Vue d'ensemble
 
@@ -16,47 +16,43 @@ Les personnes nommées sont affectées comme l'équipe l'a décidé. Celles qui 
 |------|------|---------|---------|
 | **Protocole et sécurité** | Ali | Josué | `core_protocol`, `crypto_engine` |
 | **Radio et mesh** | Freeze | Benito, Isaac | `mesh_transport`, `ble_radio` |
-| **App** | Boris | Adjoint 1, Adjoint 2, Personnes 1, 3, 5 et 7 | `apps/iai_chat`, maquettes |
-| **Serveur et admin** | Isaac | Personne 4 | `services/api`, `relay_client`, `apps/backoffice` |
-| **Qualité et terrain** | Isaac, comme chef de projet | Personnes 2 et 6 | Parc de téléphones, scénarios, builds |
+| **App** | Boris | Isaac | `apps/iai_chat`, maquettes |
+| **Serveur et admin** | Isaac | Olivier, Mawaki, Phanuel, Beni, Renel | `services/api`, `relay_client`, `apps/backoffice` |
 
-Isaac travaille dans deux pôles : il tient le serveur et, dans le mesh, il prend le **chemin Internet** (client du serveur, passerelle). Il possède ainsi les deux bouts du même chemin.
+Isaac travaille dans trois pôles, en plus du rôle de chef de projet :
 
-### Les personnes sans nom
+- **Serveur et admin** : il dirige l'équipe de l'API.
+- **Radio et mesh** : il prend le **chemin Internet** (client du serveur, passerelle). Il possède ainsi les deux bouts du même chemin.
+- **App** : il prend l'architecture et le branchement sur le routeur, pendant que Boris fait le design et les écrans.
 
-| Nom provisoire | Sous | Poste | Dès |
-|----------------|------|-------|-----|
-| Adjoint 1 | Boris | Architecture de l'app | L0 |
-| Adjoint 2 | Boris | Fonctionnalités de l'app | L0 |
-| Personne 1 | Boris | Mobile conversations | L1 |
-| Personne 2 | Isaac | QA | L1 |
-| Personne 3 | Boris | Mobile médias et lieux | L1 |
-| Personne 4 | Isaac | Backend Python : canal public, notifications, fichiers | L3 |
-| Personne 5 | Boris | Mobile intégration : permissions, notifications, build ; puis écrans du backoffice | L1 |
-| Personne 6 | Isaac | Second testeur terrain | L3 |
-| Personne 7 | Boris | Mobile de renfort ; radio iOS avec Benito si elle a un Mac et un iPhone | L1 |
+### Postes sans titulaire
 
-Les numéros suivent la priorité : si l'équipe compte moins de sept personnes, on retire en partant de la fin. Il n'y a pas de poste de designer : Boris fait le design.
+| Poste | En attendant |
+|-------|--------------|
+| QA | Chaque lot est rejoué par un membre d'un autre pôle, désigné par le chef de projet |
+| Radio iOS | Le poste n'existe que si un membre de l'équipe a un Mac et un iPhone. Sinon iOS attend L8 |
+
+Il n'y a pas de poste de designer : Boris fait le design.
 
 ## Pilotage
 
-**Chef de projet : Isaac**qui prépare le suivi. Le rôle couvre ce qui n'appartient à aucun pôle :
+**Chef de projet : Isaac.** Il prépare le suivi. Le rôle couvre ce qui n'appartient à aucun pôle :
 
-| Tâche | L'agent prépare | Isaac fait |
-|-------|-----------------|------------|
-| Priorités | Propose l'ordre des lots et ce qu'on coupe quand un lot prend du retard | Décide et l'annonce |
-| Calendrier | Tient l'état des lots et les dates des jalons, à partir du dépôt | Confirme les dates avec les leads |
-| Arbitrage | Rédige l'ordre du jour du comité technique et le journal des décisions | Anime le comité, tranche quand deux leads ne sont pas d'accord |
-| Décisions | Suit celles du §10 du cahier : un nom et une date pour chacune | Les fait prendre |
-| Personnes | | Pourvoit les postes ouverts, remplace quelqu'un qui s'absente |
-| Matériel | | Obtient les téléphones, le Mac, l'hébergement du serveur |
-| Extérieur | | Parle au nom du projet devant le club et l'établissement |
+| Tâche | Isaac |
+|-------|--------|
+| Priorités | Décide l'ordre des lots et ce qu'on coupe quand un lot prend du retard, et l'annonce |
+| Calendrier | Tient l'état des lots et les dates, à partir du dépôt, et les confirme avec les leads |
+| Arbitrage | Anime le comité, rédige le journal des décisions, tranche quand deux leads ne sont pas d'accord |
+| Décisions | Fait prendre celles du §10 du cahier : un nom et une date pour chacune |
+| Personnes | Pourvoit les postes ouverts, remplace quelqu'un qui s'absente |
+| Matériel | Obtient les téléphones, le Mac, l'hébergement du serveur |
+| Extérieur | Parle au nom du projet devant le club et l'établissement |
 
-L'agent ne travaille que lorsqu'Isaac ouvre une session, et ne connaît du projet que ce qui est écrit dans le dépôt. Ce qui se décide à l'oral doit donc y être noté. L'état des lots, les actions en cours et le journal des décisions sont dans [SUIVI.md](SUIVI.md).
+Ce qui se décide à l'oral doit être noté dans le dépôt. L'état des lots, les actions en cours et le journal des décisions sont dans [SUIVI.md](SUIVI.md).
 
 Le chef de projet ne tranche pas les choix techniques à l'intérieur d'un pôle : c'est le rôle du lead.
 
-**Comité technique.** Les quatre leads, la QA et le chef de projet, 30 minutes par semaine. Il possède les contrats entre pôles et le journal des décisions (une ligne par décision : quoi, pourquoi, qui). Tout changement d'une interface gelée s'y décide.
+**Comité technique.** Les quatre leads (Ali, Freeze, Boris, Isaac), 30 minutes par semaine. Isaac y siège comme lead du serveur et comme chef de projet. Le comité possède les contrats entre pôles et le journal des décisions (une ligne par décision : quoi, pourquoi, qui). Tout changement d'une interface gelée s'y décide.
 
 ## Qui fait quoi, lot par lot
 
@@ -216,17 +212,17 @@ Le risque technique numéro un. Trois métiers : la radio se fait sur de vrais t
 | L2 | `packages/relay_client` : `RelayTransport`, le client Dart du serveur, relu par Freeze |
 | L4 | Passerelle du chat général : remonter au serveur les messages publics entendus sur le mesh, fusionner les deux flux |
 
-**Limite.** Tu ne prends ni la radio ni le relais multi-sauts : le serveur occupe déjà l'essentiel de ton temps.
+**Limite.** Tu ne prends ni la radio ni le relais multi-sauts : le serveur, l'app et le pilotage occupent déjà ton temps.
 
-## Radio iOS — Personne 7, sous condition
+## Radio iOS — poste ouvert, sous condition
 
-**Condition.** Un Mac et un iPhone. Si la Personne 7 ne les a pas, celui de l'équipe qui les a prend ce poste. Si personne ne les a, le poste n'existe pas et iOS attend L8.
+**Condition.** Un Mac et un iPhone. Le membre de l'équipe qui les a prend ce poste en plus du sien. Si personne ne les a, le poste n'existe pas et iOS attend L8.
 
 | Quand | Livrable |
 |-------|----------|
 | L0 | Essai : un iPhone et un Android s'échangent des octets avec le même service Bluetooth |
 | L0 | Liste des contraintes iOS (arrière-plan, annonce) versée dans la page de Benito |
-| L1 à L7 | Essais radio à plusieurs téléphones avec Benito et la QA |
+| L1 à L7 | Essais radio à plusieurs téléphones avec Benito |
 | L8 | Partie Swift de `ble_radio` |
 
 Pourquoi si tôt : iOS restreint l'annonce et le scan quand l'app est en arrière-plan. Ces contraintes dessinent le service Bluetooth. Les découvrir en L8 obligerait à le refaire.
@@ -237,59 +233,45 @@ Pourquoi si tôt : iOS restreint l'annonce et le scan quand l'app est en arrièr
 
 Tout ce que l'utilisateur voit. Le pôle travaille dès L0 sur des données factices, puis sur émulateur par Internet (L2), puis sur téléphone en Bluetooth.
 
-## Boris — Lead, produit et design
+Deux personnes : Boris fait ce qui se voit, Isaac ce qui est derrière. La frontière entre les deux est une interface écrite en L0, pour que chacun avance sans attendre l'autre.
+
+## Boris — Lead, produit, design et écrans
 
 | Responsabilité | Détail |
 |----------------|--------|
 | Produit | Ordre des écrans, ce qui entre dans chaque démo, arbitrages d'usage |
 | Design | Fait les maquettes : chat général, privé, pairs à portée, état d'un message, fichier, plan des lieux, backoffice |
 | Système de design | Couleurs, composants, parcours des permissions, états vides et d'erreur |
+| Écrans | Écrit les écrans en Flutter, sur des données factices d'abord : chat général, chat privé, pairs à portée, états de livraison |
 | Lieux | Plan de l'établissement et liste de départ des lieux, avec des identifiants stables (L5) |
 | Charte | Règles du chat général, sanctions, durée de conservation (avant L7) |
-| Démo | Script de 5 minutes, répétitions avec la QA |
+| Démo | Script de 5 minutes, répété sur de vrais téléphones |
 
 **Pièges à éviter**
 
 - Dessiner des maquettes qui supposent Internet partout : l'app doit expliquer ses états hors ligne.
-- Trancher les choix techniques de l'app : c'est le rôle de l'Adjoint 1.
-- Livrer les maquettes tard : les développeurs mobile en dépendent dès L0. Les écrans du chat général et privé passent en premier.
+- Passer trop de temps sur les maquettes : tu es aussi celui qui code les écrans. Les maquettes du chat général et privé suffisent pour démarrer.
+- Appeler la radio, le réseau ou le chiffrement depuis un écran : un écran ne parle qu'à l'interface fournie par Isaac.
 
-## Adjoint 1 — Architecture
+## Isaac — Architecture et branchement
 
 | Responsabilité | Détail |
 |----------------|--------|
 | Architecture | Gestion d'état, navigation, découpage en modules |
+| Interface des écrans | Ce qu'un écran peut demander : envoyer, lister les conversations, écouter les messages et leur état. Une version factice pour Boris, puis la vraie |
 | Transports | Injection selon la plateforme : Bluetooth et Internet sur mobile, Internet seul sur le web |
 | Stockage | Historique sur l'appareil ; clés dans le stockage sécurisé du système |
 | Radio côté app | Demande des permissions, service au premier plan, avec Benito |
-| Revue | Relit les PR de l'app ; fournit un build installable à la QA |
+| Build | Un APK installable à chaque étape |
 
 **Piège à éviter** : appeler la radio ou chiffrer depuis un écran. Tout passe par `MessageRouter` et `CryptoEngine`.
 
-## Adjoint 2 — Fonctionnalités
+## Pour tenir à deux
 
-| Responsabilité | Détail |
-|----------------|--------|
-| Écrans | Découpe les maquettes en tâches, les répartit entre les Personnes 1, 3, 5 et 7, vérifie le résultat contre la maquette |
-| Suivi | Tient l'état des lots côté app, lot par lot (tableau ci-dessous) |
-| Code | Écrit les écrans avec elles, en commençant par les conversations |
-| Backoffice | Détache la Personne 5 auprès d'Isaac pour les écrans du backoffice (L7) |
-
-## Personne 1 — Mobile conversations
-
-Écrans du chat général et privé, liste des pairs, états de livraison.
-
-## Personne 3 — Mobile médias et lieux
-
-Plan hors ligne et sélecteur de lieu (L5). Images et fichiers : compression, vignette, suppression des métadonnées, progression (L6). Build web (L9).
-
-## Personne 5 — Mobile intégration
-
-Demande des permissions Bluetooth, service au premier plan, notifications, avec l'Adjoint 1. Build installable pour la QA à chaque étape. En L7, à partir du 23 décembre, écrans du backoffice auprès d'Isaac.
-
-## Personne 7 — Mobile de renfort
-
-Renforce les conversations jusqu'à l'APK du 8 janvier. Prend la radio iOS avec Benito si elle a un Mac et un iPhone.
+1. **L'interface des écrans d'abord.** Isaac l'écrit avec une version factice. Boris code contre elle pendant qu'Isaac branche le routeur derrière.
+2. **Le chat général et le chat privé avant tout le reste.** Les lieux (L5) et le signalement (L7) ne commencent pas tant que L1 et L2 ne sont pas branchés.
+3. **Les écrans du backoffice ne sont pas dans l'APK du 8 janvier.** L'équipe de l'API ne fait pas de Flutter : elle ne code que des routes.
+4. **Vous vous relisez l'un l'autre.**
 
 ## Le pôle App, lot par lot
 
@@ -310,47 +292,41 @@ Renforce les conversations jusqu'à l'APK du 8 janvier. Prend la radio iOS avec 
 
 # Pôle Serveur et admin
 
-Le pôle démarre en L0, en parallèle de la radio. Son premier résultat (L2) sert tout le monde : l'app se teste par Internet sur émulateur.
+Six personnes : Isaac, Olivier, Mawaki, Phanuel, Beni et Renel. Le pôle démarre tout de suite, en parallèle de la radio. Son premier résultat sert l'app : un message privé chiffré livré par Internet, sur émulateur.
 
-## Isaac — Serveur et backoffice
+## Isaac — Lead du serveur
 
-**Mission.** Tu tiens le serveur Python, puis la modération et le backoffice, avec la Personne 4 à partir de L3. La modération entre dans l'APK du 8 janvier. Ajouté à ta part du mesh et au rôle de chef de projet, c'est le poste le plus chargé du projet : l'ordre ci-dessous compte.
+**Mission.** Tu décides des routes et tu dis à chacun laquelle il code. Olivier, Mawaki, Phanuel, Beni et Renel n'ont pas à choisir l'architecture, le déploiement, le backoffice ni la crypto : ils codent la route que tu leur donnes, et c'est tout.
 
-| Quand | Livrable |
-|-------|----------|
-| L0 | Pile confirmée en une page. Recommandation : FastAPI, PostgreSQL, WebSocket, FCM, PyNaCl |
-| L0 | Contrat d'API écrit, gelé avec les autres interfaces. Squelette déployé, hébergement décidé |
-| L2 | **Annuaire** : une identité (clé publique) → son jeton de notification. L'inscription prouve qu'on possède la clé |
-| L2 | **Relais privé** : stocke et rend des octets chiffrés, avec expiration. Ne lit que le destinataire |
-| L2 | Temps réel, pour que le téléphone reçoive sans attendre |
-| L3 | **Canal public** : vérifie la signature, limite le débit, garde un historique court, diffuse |
-| L4 | Notifications : réveiller le téléphone quand un message attend |
-| L5 | Distribution des directives déjà signées. Le serveur ne les signe pas |
-| L6 | Stockage temporaire de fichiers chiffrés, taille maximale, expiration |
-| L7 | Signalements, sanctions, journal non modifiable, comptes et rôles des admins |
-| L7 | `apps/backoffice` en Flutter web : signalements, fiche d'une identité, sanctions, éditeur de lieux sur le plan, signature locale des directives |
+| Quand | Ce que tu fais toi-même |
+|-------|-------------------------|
+| 14 déc. | Mettre un nom dans le tableau des routes |
+| Cette semaine | Squelette du serveur qui tourne, avec une route de santé. Recommandation : FastAPI |
+| Cette semaine | Vérification de signature, écrite une fois, appelée par les routes, relue par Ali ou Josué |
+| Chaque route | Relire la PR avant de la merger |
 
 **Pour que ça tienne**
 
-1. **L2 d'abord, et rien d'autre** : l'annuaire et le relais privé. C'est ce qui débloque le pôle App sur émulateur.
-2. **Dans le mesh, reste sur le chemin Internet.** La radio est à Benito, le routage à Freeze.
-3. **Une page de déploiement** : comment redémarrer, restaurer, mettre à jour. La Personne 4 doit pouvoir relancer le serveur sans toi.
-4. **Du 23 décembre au 3 janvier, tu as deux chantiers : la passerelle et la modération.** La bascule est à Freeze, le canal public et les notifications à la Personne 4. Si l'un des deux retarde l'autre, la passerelle passe d'abord.
-5. **Modération : le bannissement d'abord, les écrans ensuite.** Une liste signée avec `tools/admin_sign`, refusée par le serveur et par l'app, prouve toute la chaîne sans backoffice. C'est ton point de contrôle du 29 décembre.
-6. **Le backoffice est le plus gros morceau.** Ses écrans sont du Flutter : la Personne 5 les écrit pendant que tu fais les routes et la signature. S'il n'est pas validé le 3 janvier, on bannit avec l'outil en ligne de commande.
-7. **Fais relire les parties sensibles** par Ali ou Josué : vérification de signature, contenu des journaux.
+1. **Une route = une personne = une PR.** Tu écris sur la ligne ce qu'elle reçoit, ce qu'elle renvoie et les cas de refus. La personne ne décide rien de plus.
+2. **Les quatre routes du tableau d'abord.** Ce sont celles de l'APK du 8 janvier. Tu n'en assignes pas d'autres tant qu'elles ne sont pas mergées.
+3. **La cinquième personne** prend la route que tu découpes en deux, dépôt ou lecture de la boîte.
+4. **Dans le mesh, tu restes sur le chemin Internet.** La radio est à Benito, le routage à Freeze.
+5. **Le backoffice et la modération ne sont pas dans cet APK.** On y reviendra après le 8 janvier.
 
-## Personne 4 — Backend
+## Olivier, Mawaki, Phanuel, Beni, Renel — les routes
 
-Elle prend ce qui ne bloque pas L2, pour que tu restes sur l'annuaire et le relais privé.
+Chacun code uniquement la route dont le nom est le sien. Il la fait marcher, y compris les refus indiqués, avec un test. Il n'ajoute pas de route, il ne change pas le format, il ne choisit pas la base de données.
 
-| Quand | Livrable |
-|-------|----------|
-| L0 à L2 | Prend en main le serveur : l'installe, le lance, écrit ses tests |
-| L3 | Canal public : vérification de signature, limite de débit, historique court |
-| L4 | Notifications |
-| L6 | Stockage temporaire de fichiers chiffrés |
-| L7 | Signalements, sanctions, journal |
+| Route | Elle fait | Elle refuse | Qui |
+|-------|-----------|-------------|-----|
+| `POST /v1/identites` | Enregistre une clé publique et son jeton de notification. L'inscription prouve qu'on possède la clé | Preuve fausse, clé déjà enregistrée autrement | |
+| `POST /v1/boite/{peerId}` | Stocke des octets chiffrés pour un destinataire, avec une date d'expiration | Destinataire inconnu, message trop gros | |
+| `GET /v1/boite/{peerId}` | Rend les messages en attente et les retire | Demandeur qui n'est pas le destinataire | |
+| WebSocket `/v1/flux` | Pousse un message au téléphone quand il est connecté | Identité inconnue | |
+
+Isaac peut renommer un chemin avant le vendredi 18 décembre. Après le gel, un chemin ne change plus.
+
+Les routes d'après l'APK (canal public, notifications, fichiers, signalements) ne sont pas assignées.
 
 ## Règles du serveur
 
@@ -364,19 +340,19 @@ Elle prend ce qui ne bloque pas L2, pour que tu restes sur l'annuaire et le rela
 
 # Qualité et terrain
 
-## Personne 2 — QA, et Personne 6 — second testeur
+## QA — pas de titulaire
 
-La Personne 2 tient le poste. La Personne 6 la rejoint pour les essais à trois téléphones et plus (L3).
+Personne ne tient ce poste depuis le 13 décembre. Le travail reste à faire, donc il est réparti :
 
-| Responsabilité | Détail |
-|----------------|--------|
-| Parc | Téléphones de marques et de versions différentes, prêtés ou empruntés |
-| Scénarios | Un scénario écrit par lot, tiré de son critère d'acceptation |
-| Verdict | Un lot n'est pas fini sans son accord |
-| Bugs | Rapports reproductibles, tri avec les leads |
-| Répétitions | Démo rejouée avant chaque présentation, Wi-Fi et données coupés |
+| Responsabilité | Qui, en attendant |
+|----------------|-------------------|
+| Parc : téléphones de marques et de versions différentes, prêtés ou empruntés | Chef de projet, Benito |
+| Scénarios : un par lot, tiré de son critère d'acceptation | Le lead du lot |
+| Verdict : un lot n'est pas fini sans lui | Un membre d'un autre pôle, désigné par le chef de projet, rejoue le scénario |
+| Bugs : rapports reproductibles | Celui qui a rejoué ; tri par le lead du lot |
+| Répétitions : démo rejouée avant chaque présentation, Wi-Fi et données coupés | Boris |
 
-La QA siège au comité technique et rend compte au chef de projet, pas à un pôle.
+Dans ce document et dans le suivi, « QA » désigne ce verdict. Celui qui le rend en répond au chef de projet, pas au pôle qui a écrit le lot.
 
 ---
 
@@ -387,6 +363,6 @@ La QA siège au comité technique et rend compte au chef de projet, pas à un p�
 | Point de pôle | 15 minutes, deux à trois fois par semaine : fait, à faire, bloqué |
 | Comité technique | 30 minutes par semaine : contrats, blocages entre pôles, état des lots |
 | Contrat écrit | Toute interface entre deux pôles tient en une page, validée par les deux avant de coder |
-| Revue | Protocole et crypto : Ali et Josué se relisent. Radio et routage : Freeze et Benito se relisent ; Freeze relit `RelayTransport`. App : l'Adjoint 1. Serveur : Isaac et la Personne 4 se relisent ; Ali ou Josué pour les parties sensibles |
+| Revue | Protocole et crypto : Ali et Josué se relisent. Radio et routage : Freeze et Benito se relisent ; Freeze relit `RelayTransport`. App : Boris et Isaac se relisent. Serveur : Isaac relit chaque route ; Ali ou Josué relisent la vérification de signature |
 | Démo interne | Toutes les deux semaines, sur de vrais téléphones |
 | Ordre en L0 | Ali sort le format → Josué sort `sign` et `verify` → le reste démarre. Benito et Isaac n'attendent personne |
