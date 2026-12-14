@@ -15,6 +15,7 @@ dependencies:
     path: ../../packages/crypto_engine
   mesh_transport:
     path: ../../packages/mesh_transport
+  path_provider: ^2.1.5
 
 dev_dependencies:
   flutter_test:

@@ -45,8 +45,8 @@ class FakeChatFacade implements ChatFacade {
   final Duration deliveryDelay;
   final DateTime Function() _clock;
   final List<void Function()> _pushers = [];
-  late final List<Conversation> _conversations;
-  late final Map<String, List<ChatMessage>> _messages;
+  late List<Conversation> _conversations;
+  late Map<String, List<ChatMessage>> _messages;
   var _nextId = 1;
 
   @override
@@ -96,6 +96,32 @@ class FakeChatFacade implements ChatFacade {
       await Future<void>.delayed(deliveryDelay);
     }
     _replace(message.copyWith(state: DeliveryState.direct));
+    _publish();
+  }
+
+  void restore(ChatSnapshot snapshot) {
+    _conversations = [
+      for (final conversation in snapshot.conversations)
+        Conversation(
+          id: conversation.id,
+          kind: conversation.kind,
+          title: conversation.title,
+        ),
+    ];
+    _messages = {
+      for (final conversation in _conversations)
+        conversation.id: [...snapshot.messagesOf(conversation.id)],
+    };
+    var nextId = 1;
+    for (final messages in _messages.values) {
+      for (final message in messages) {
+        final match = RegExp(r'^m(\d+)$').firstMatch(message.id);
+        if (match == null) continue;
+        final candidate = int.parse(match.group(1)!) + 1;
+        if (candidate > nextId) nextId = candidate;
+      }
+    }
+    _nextId = nextId;
     _publish();
   }
 

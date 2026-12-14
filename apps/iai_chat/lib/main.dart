@@ -1,9 +1,21 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
 
 import 'chat/chat.dart';
 
-void main() {
-  runApp(IaiChatApp(chat: FakeChatFacade()));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final directory = await getApplicationDocumentsDirectory();
+  final store = FileChatHistoryStore(
+    File('${directory.path}/historique_chat.json'),
+  );
+  runApp(
+    IaiChatApp(
+      chat: StoredChatFacade(inner: FakeChatFacade(), store: store),
+    ),
+  );
 }
 
 class IaiChatApp extends StatelessWidget {
