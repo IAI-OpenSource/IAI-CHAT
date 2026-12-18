@@ -2,32 +2,33 @@ import 'dart:typed_data';
 
 import 'key_pair.dart';
 
-/// Crypto API consumed by protocol + UI layers.
+/// Cryptographic contract consumed by protocol and UI layers.
 ///
-/// Week-1 contract: keep this interface stable; fill the body with a real
-/// library behind the scenes.
+/// Identities separate Ed25519 signing keys from X25519 key-exchange keys.
 abstract class CryptoEngine {
-  /// Creates a fresh long-term identity.
+  /// Generates a fresh Ed25519 and X25519 [IdentityKeyPair].
   Future<IdentityKeyPair> generateIdentity();
 
-  /// Short fingerprint for face-to-face / QR verification.
+  /// Returns a short hex fingerprint of [publicKey] for QR or in-person checks.
   String fingerprint(Uint8List publicKey);
 
-  /// Encrypts [plaintext] for [recipientPublicKey].
+  /// Encrypts [plaintext] for [recipientPublicKey] on behalf of [sender].
+  ///
+  /// Uses an ephemeral X25519 key pair per message and authenticated encryption.
   Future<Uint8List> encrypt({
     required Uint8List plaintext,
     required Uint8List recipientPublicKey,
     required IdentityKeyPair sender,
   });
 
-  /// Decrypts [ciphertext] from [senderPublicKey].
+  /// Decrypts [ciphertext] from [senderPublicKey] for [recipient].
   Future<Uint8List> decrypt({
     required Uint8List ciphertext,
     required Uint8List senderPublicKey,
     required IdentityKeyPair recipient,
   });
 
-  /// Signs [data] with the local identity.
+  /// Signs [data] with [signer]'s Ed25519 private key.
   Future<Uint8List> sign({
     required Uint8List data,
     required IdentityKeyPair signer,
@@ -41,7 +42,7 @@ abstract class CryptoEngine {
   });
 }
 
-/// Placeholder so the repo compiles before the crypto team lands a real impl.
+/// Placeholder implementation so the package compiles before wiring crypto.
 class UnimplementedCryptoEngine implements CryptoEngine {
   @override
   Future<IdentityKeyPair> generateIdentity() =>
