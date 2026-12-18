@@ -1,6 +1,6 @@
 # Suivi — IAI-CHAT
 
-Dernière mise à jour : 14 décembre 2026.
+Dernière mise à jour : 18 décembre 2026.
 
 Ce fichier dit où en est le projet. Il est tenu par le chef de projet (Isaac) et mis à jour à chaque session de suivi et après chaque comité technique.
 
@@ -10,7 +10,7 @@ Références : [cahier des charges](CAHIER_DES_CHARGES.md), [répartition](REPAR
 
 ## Échéance
 
-**Premier APK partagé entre membres : vendredi 8 janvier 2027 au plus tard.** Au 14 décembre, il reste 25 jours.
+**Premier APK partagé entre membres : vendredi 8 janvier 2027 au plus tard.** Au 18 décembre, il reste 21 jours.
 
 | Contenu de l'APK | Lots |
 |------------------|------|
@@ -52,18 +52,18 @@ L'APK du 8 janvier contient L1, L2, et L4 si les deux premiers sont validés le 
 
 ## Où on en est
 
-**Lot en cours : L0 (fondations), repris le 14 décembre, fin prévue le 18.** Le dépôt n'a encore aucun livrable de ce lot.
+**Lot en cours : L0 (fondations), repris le 14 décembre, fin prévue le 18.** La branche de travail est `Dev`. `main` n'a pas bougé depuis le 14 décembre.
 
-État vérifié du dépôt le 13 décembre :
+Constaté sur `Dev` le 18 décembre :
 
-- Aucun commit depuis celui des docs, le 2 décembre. Une seule branche, `main`, à jour avec GitHub.
-- Les trois packages (`core_protocol`, `crypto_engine`, `mesh_transport`) n'ont pas changé. Chacun a un seul test, et les trois passent.
-- `CryptoEngine` est un placeholder : aucun chiffrement réel.
-- `Packet` est en JSON, sans identifiant de message.
-- L'app affiche un écran d'accueil, sans chat.
-- Il n'y a pas de serveur, de plugin Bluetooth, de CI, ni de maquettes dans le dépôt.
+- Squelette du serveur mergé (PR #2). `GET /sante` répond. Les quatre routes répondent `501`. La mémoire est dans le processus, sans base. `packages/relay_client` appelle déjà ces routes.
+- Le contrat est écrit : `docs/CONTRAT_ROUTEUR_SERVEUR.md`. Freeze ne l'a pas encore validé.
+- `services/api/app/signature.py` refuse tout. Elle attend les octets signés d'Ali et `verify` de Josué.
+- L'app a `ChatFacade` et une liste factice des conversations, avec historique sur le téléphone (PR #3). Pas de fil de discussion. Pas de maquettes dans le dépôt.
+- `packages/ble_radio` mergé (PR #5) ne fait qu'annoncer la version d'Android. L'essai radio est la [PR #6](https://github.com/IAI-OpenSource/IAI-CHAT/pull/6), ouverte : le service GATT est dedans, le log de deux téléphones n'y est pas.
+- `Packet` est toujours en JSON, sans `messageId`. `CryptoEngine` ne chiffre pas. Le simulateur de Freeze n'a pas changé. Pas de CI. Pas de `docs/PROTOCOLE.md`.
 
-Ce que le dépôt ne dit pas : le travail fait sur les postes de chacun et pas encore poussé, l'essai radio de Benito, les maquettes de Boris si elles sont ailleurs. Les deux points de contrôle du 11 décembre ne sont donc ni validés ni échoués ici : c'est à Isaac de dire ce qui est fait, puis d'appliquer leurs règles ou de recaler les dates.
+Les deux points de contrôle du 18 décembre ne sont pas atteints dans le dépôt. L'échange Bluetooth n'a pas de log. Le format de paquet et `sign` / `verify` ne sont pas livrés. La règle du tableau s'applique : Freeze rejoint Benito sur la radio ; Ali et Josué restent sur le format et les signatures. La radio, les maquettes et les routes continuent.
 
 ## Actions en cours
 
@@ -81,13 +81,13 @@ Ce que le dépôt ne dit pas : le travail fait sur les postes de chacun et pas e
 | A8 | Recaler le calendrier | Isaac | lun. 14 déc. | Fait : calendrier repris ci-dessus |
 | A9 | Mettre un nom sur chaque route de l'API | Isaac | lun. 14 déc. | Fait : tirage au sort, voir la répartition |
 | A10 | Dire qui tient la QA, ou confirmer qu'elle tourne entre les pôles | Isaac | mar. 15 déc. | À faire |
-| A11 | Squelette du serveur qui tourne, avec la vérification de signature | Isaac | ven. 18 déc. | À faire |
+| A11 | Squelette du serveur qui tourne, avec la vérification de signature | Isaac | ven. 18 déc. | Squelette mergé sur `Dev` (PR #2), pas déployé. Signature en attente d'Ali et Josué |
 
 ## Lot L0 — livrables
 
 Fin du lot : vendredi 18 décembre. Critère : tests verts, et deux Android s'échangent des octets en Bluetooth.
 
-Les dates du 6 et du 11 décembre sont annulées. Rien de cette liste n'est dans le dépôt.
+Les dates du 6 et du 11 décembre sont annulées. Ce tableau ne compte que ce qui est sur `Dev` ou dans une PR ouverte.
 
 | Livrable | Qui | Pour le | État |
 |----------|-----|---------|------|
@@ -102,13 +102,13 @@ Les dates du 6 et du 11 décembre sont annulées. Rien de cette liste n'est dans
 | `encrypt` et `decrypt` | Josué | ven. 18 déc. | À faire |
 | Modèle de menaces, une page | Josué | ven. 18 déc. | À faire |
 | Simulateur de réseau (chaîne, perte, latence) | Freeze | jeu. 17 déc. | À faire |
-| Essai radio : deux Android s'échangent des octets | Benito | jeu. 17 déc. | À faire |
+| Essai radio : deux Android s'échangent des octets | Benito | jeu. 17 déc. | PR #6 ouverte, pas mergée. Log des deux téléphones absent |
 | Page « pile Bluetooth » | Benito | ven. 18 déc. | À faire |
-| Noms sur les quatre routes, squelette du serveur | Isaac | ven. 18 déc. | Noms posés. Squelette sur `feature/serveur-squelette` |
-| Vérification de signature côté serveur | Isaac | ven. 18 déc. | À faire |
-| Maquettes du chat général et privé | Boris | mer. 16 déc. | À faire |
-| Architecture de l'app, interface entre les écrans et le routeur | Isaac | ven. 18 déc. | À faire |
-| Écrans du chat sur données factices | Boris | ven. 18 déc. | À faire |
+| Noms sur les quatre routes, squelette du serveur | Isaac | ven. 18 déc. | Noms posés. Squelette mergé (PR #2). Contrat écrit, pas validé par Freeze |
+| Vérification de signature côté serveur | Isaac | ven. 18 déc. | En attente d'Ali et Josué |
+| Maquettes du chat général et privé | Boris | mer. 16 déc. | Pas dans le dépôt |
+| Architecture de l'app, interface entre les écrans et le routeur | Isaac | ven. 18 déc. | `ChatFacade` sur `Dev` (PR #3) |
+| Écrans du chat sur données factices | Boris | ven. 18 déc. | Liste factice des conversations sur `Dev`. Fil de discussion pas écrit |
 | Gel des interfaces | Comité technique | ven. 18 déc. | À faire |
 
 Ordre : Ali sort le format, puis Josué sort `sign` et `verify`. Benito, Isaac et Boris n'attendent personne.
@@ -117,9 +117,9 @@ Ordre : Ali sort le format, puis Josué sort `sign` et `verify`. Benito, Isaac e
 
 | Lot | Contenu | Fin prévue | État |
 |-----|---------|-----------|------|
-| L0 | Fondations | 18 déc. | Démarré le 14 déc. Rien dans le dépôt |
-| L1 | Bluetooth direct | 28 déc. | Pas commencé |
-| L2 | Relais Internet | 28 déc. | Pas commencé |
+| L0 | Fondations | 18 déc. | Partiel sur `Dev`. Les deux critères du jour ne sont pas atteints |
+| L1 | Bluetooth direct | 28 déc. | Squelette du plugin mergé. L'essai sur deux téléphones n'est pas validé |
+| L2 | Relais Internet | 28 déc. | Contrat et client HTTP sur `Dev`. Les routes répondent encore `501` |
 | L4 | Jonction des deux chemins, si L1 et L2 sont validés | 3 janv. | Pas commencé |
 | | **Jalon 1 — APK partagé** | **8 janv.** | |
 | L3 | Multi-sauts | Après le 8 janv. | Pas commencé |
