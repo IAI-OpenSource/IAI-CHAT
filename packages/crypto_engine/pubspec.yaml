@@ -7,8 +7,9 @@ environment:
   sdk: ^3.5.0
 
 dependencies:
+  crypto: ^3.0.6
+  cryptography: ^2.7.0
   meta: ^1.16.0
-  # cryptography: ^2.7.0  # à activer par l'équipe crypto
 
 dev_dependencies:
   lints: ^5.0.0

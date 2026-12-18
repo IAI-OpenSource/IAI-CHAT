@@ -6,3 +6,4 @@ library;
 
 export 'src/crypto_engine.dart';
 export 'src/key_pair.dart';
+export 'src/real_crypto_engine.dart';
