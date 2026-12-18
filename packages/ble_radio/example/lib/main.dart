@@ -5,7 +5,7 @@ import 'package:ble_radio/ble_radio.dart';
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-// test L0 
+
 // role = server ou client passé avec --dart-define=ROLE=server
 // tout part dans les logs, on lit avec  adb logcat -s flutter
 void main() async {
@@ -19,7 +19,7 @@ void main() async {
   await [
     Permission.bluetoothScan,
     Permission.bluetoothAdvertise,
-    Permission.bluetoothConnect,
+     Permission.bluetoothConnect,
     Permission.locationWhenInUse,
   ].request();
 

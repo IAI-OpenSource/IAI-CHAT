@@ -35,9 +35,10 @@ class BleRadioPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, EventChan
 
     companion object {
         // UUID du service
-        val SERVICE_UUID: UUID = UUID.fromString("0000a100-0000-1000-8000-00805f9b34fb")
-        val WRITE_CHAR_UUID: UUID = UUID.fromString("0000a101-0000-1000-8000-00805f9b34fb")
-        val NOTIFY_CHAR_UUID: UUID = UUID.fromString("0000a102-0000-1000-8000-00805f9b34fb")
+        // sur 128 bits now 
+        val SERVICE_UUID: UUID = UUID.fromString("6f1a7c2e-9b4d-4e8a-9c3f-1a2b3c4d5e6f")
+        val WRITE_CHAR_UUID: UUID = UUID.fromString("6f1a7c2e-9b4d-4e8a-9c3f-1a2b3c4d5e70")
+        val NOTIFY_CHAR_UUID: UUID = UUID.fromString("6f1a7c2e-9b4d-4e8a-9c3f-1a2b3c4d5e71")
         val CCCD_UUID: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
     }
 
@@ -161,8 +162,23 @@ private var scanCallback: ScanCallback? = null
      
    gattServer = manager.openGattServer(ctx, object : BluetoothGattServerCallback() {
             override fun onConnectionStateChange(device: BluetoothDevice, status: Int, newState: Int) {
-                if (newState == BluetoothGatt.STATE_CONNECTED) connectedDevices.add(device)
-                else if (newState == BluetoothGatt.STATE_DISCONNECTED) connectedDevices.remove(device)
+                if (newState == BluetoothGatt.STATE_CONNECTED) {
+                    connectedDevices.add(device)
+                    println("BLE_SERVER client connecte ${device.address}")
+                } else if (newState == BluetoothGatt.STATE_DISCONNECTED) {
+                    connectedDevices.remove(device)
+                    println("BLE_SERVER client deconnecte ${device.address} status=$status")
+                }
+            }
+
+            // on attend que le service soit vraiment ajoute avant d'annoncer
+            override fun onServiceAdded(status: Int, service: BluetoothGattService) {
+                if (status == BluetoothGatt.GATT_SUCCESS && service.uuid == SERVICE_UUID) {
+                    println("BLE_SERVER service ajoute, on lance advertise")
+                    startAdvertising()
+                } else {
+                    println("BLE_SERVER addService FAILED status=$status")
+                }
             }
 
             override fun onCharacteristicWriteRequest(
@@ -177,6 +193,11 @@ private var scanCallback: ScanCallback? = null
                
                 if (characteristic.uuid == WRITE_CHAR_UUID) {
                     emit(value)
+                    // si c'est ping, on repond pong 
+                    if (String(value) == "ping") {
+                        println("BLE_SERVER recu ping de ${device.address}, on repond pong")
+                        sendNotify(device, "pong".toByteArray())
+                    }
                 }
                 if (responseNeeded) {
                     gattServer?.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, 0, null)
@@ -225,7 +246,19 @@ private var scanCallback: ScanCallback? = null
 
         gattServer?.addService(service)
 
-        // lancer l'advertise pour que le client nous trouve
+        // l'advertise se lance maintenant dans onServiceAdded (comme ca on annonce
+        // seulement quand le service est vraiment pret)
+        isServer = true
+    }
+
+    // advertise separe, appele depuis onServiceAdded
+    @SuppressLint("MissingPermission")
+    private fun startAdvertising() {
+        val ctx = context ?: return
+        val manager = ctx.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager
+        val adapter = manager.adapter ?: return
+
+        // lancer ladvertise pour que le client nous trouve
         advertiser = adapter.bluetoothLeAdvertiser
         val settings = AdvertiseSettings.Builder()
             .setAdvertiseMode(AdvertiseSettings.ADVERTISE_MODE_LOW_LATENCY)
@@ -238,12 +271,17 @@ private var scanCallback: ScanCallback? = null
             .build()
 
         val cb = object : AdvertiseCallback() {
-            override fun onStartSuccess(settingsInEffect: AdvertiseSettings) {}
-            override fun onStartFailure(errorCode: Int) {}
+            override fun onStartSuccess(settingsInEffect: AdvertiseSettings) {
+                println("BLE_SERVER advertise OK")
+            }
+            override fun onStartFailure(errorCode: Int) {
+                println("BLE_SERVER advertise FAILED code=$errorCode")
+                // retry dans 2s, sinon on annonce jamais
+                mainHandler.postDelayed({ if (isServer) startAdvertising() }, 2000)
+            }
         }
         advertiseCallback = cb
         advertiser?.startAdvertising(settings, data, cb)
-        isServer = true
     }
 
     @SuppressLint("MissingPermission")
@@ -274,11 +312,15 @@ private var scanCallback: ScanCallback? = null
         val cb = object : ScanCallback() {
             override fun onScanResult(callbackType: Int, result: ScanResult) {
               
-
+                println("BLE_CLIENT scan trouve un device: ${result.device.address}")
                 scanner?.stopScan(this)
                 connectToDevice(result.device)
             }
-            override fun onScanFailed(errorCode: Int) {}
+            override fun onScanFailed(errorCode: Int) {
+                println("BLE_CLIENT scan FAILED code=$errorCode")
+                // retry dans 2s
+                mainHandler.postDelayed({ if (isClient) startClient() }, 2000)
+            }
         }
         scanCallback = cb
         scanner?.startScan(filters, settings, cb)
@@ -289,14 +331,27 @@ private var scanCallback: ScanCallback? = null
 
     @SuppressLint("MissingPermission")
     private fun connectToDevice(device: BluetoothDevice) {
-        gattClient = device.connectGatt(context, false, object : BluetoothGattCallback() {
+        val gatt = device.connectGatt(context, false, object : BluetoothGattCallback() {
             override fun onConnectionStateChange(gatt: BluetoothGatt, status: Int, newState: Int) {
                 if (newState == BluetoothGatt.STATE_CONNECTED) {
+                    println("BLE_CLIENT connected a ${gatt.device.address}")
                     gatt.discoverServices()
+                } else if (newState == BluetoothGatt.STATE_DISCONNECTED) {
+                    println("BLE_CLIENT disconnected status=$status")
+                    // retry on close et on relance le scan
+                    gattClient?.close()
+                    gattClient = null
+                    if (isClient) {
+                        mainHandler.postDelayed({ startClient() }, 2000)
+                    }
                 }
             }
 
             override fun onServicesDiscovered(gatt: BluetoothGatt, status: Int) {
+                if (status != BluetoothGatt.GATT_SUCCESS) {
+                    println("BLE_CLIENT discoverServices FAILED status=$status")
+                    return
+                }
                 val service = gatt.getService(SERVICE_UUID) ?: return
                 val notifyChar = service.getCharacteristic(NOTIFY_CHAR_UUID) ?: return
                 gatt.setCharacteristicNotification(notifyChar, true)
@@ -326,6 +381,13 @@ private var scanCallback: ScanCallback? = null
                 }
             }
         })
+
+        if (gatt == null) {
+            println("BLE_CLIENT connectGatt FAILED")
+            mainHandler.postDelayed({ if (isClient) startClient() }, 2000)
+        } else {
+            gattClient = gatt
+        }
     }
 
     @SuppressLint("MissingPermission")
@@ -337,6 +399,20 @@ private var scanCallback: ScanCallback? = null
         gattClient?.close()
         gattClient = null
         isClient = false
+    }
+
+    // envoie une notif a un device precis ,utilise pour le pong et pour sendBytes cote serveur
+    @SuppressLint("MissingPermission")
+    private fun sendNotify(device: BluetoothDevice, bytes: ByteArray) {
+        val server = gattServer ?: return
+        val service = server.getService(SERVICE_UUID) ?: return
+        val notifyChar = service.getCharacteristic(NOTIFY_CHAR_UUID) ?: return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            server.notifyCharacteristicChanged(device, notifyChar, false, bytes)
+        } else {
+            notifyChar.value = bytes
+            server.notifyCharacteristicChanged(device, notifyChar, false)
+        }
     }
 
     @SuppressLint("MissingPermission")
@@ -351,16 +427,8 @@ private var scanCallback: ScanCallback? = null
             gatt.writeCharacteristic(writeChar)
         } else if (isServer) {
             // la on spam tout le monde, plus tard faudra viser un device
-            val server = gattServer ?: return
-            val service = server.getService(SERVICE_UUID) ?: return
-            val notifyChar = service.getCharacteristic(NOTIFY_CHAR_UUID) ?: return
             for (device in connectedDevices) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    server.notifyCharacteristicChanged(device, notifyChar, false, bytes)
-                } else {
-                    notifyChar.value = bytes
-                    server.notifyCharacteristicChanged(device, notifyChar, false)
-                }
+                sendNotify(device, bytes)
             }
         }
     }
